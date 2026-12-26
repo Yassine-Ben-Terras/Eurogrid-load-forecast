@@ -1,0 +1,117 @@
+{
+  "commit": "499685ca500e257e06e3d41274ade64553a576c0",
+  "configuration_sha256": "b1bb55f915bdfc1a801e822c175754901a15f2822c8077d02b1818c8bc59ce9a",
+  "device": "cpu",
+  "experiment": "EXP-03",
+  "feature_id": "76dae373d7e89d8b8ce1c33ab2f0a76dc12fda1df2c0fa445e9ec600d4e7210a",
+  "model": "Transformer",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "prepared_id": "5465f2bf8936d853576cc8161be4d2ef3f53f64618e777fc8397210c1b37c04a",
+  "run_id": "transformer-20261226T210436Z",
+  "sample_counts": {
+    "train": 2026232,
+    "validation": 338066
+  },
+  "settings": {
+    "training": {
+      "batch_size": 384,
+      "cpu_threads": 2,
+      "device": "auto",
+      "gradient_clip": 1.0,
+      "patience": 2,
+      "seed": 42,
+      "weight_decay": 0.0001
+    },
+    "trials": [
+      {
+        "attention_dropout": 0.0,
+        "dropout": 0.1,
+        "feedforward_size": 48,
+        "heads": 4,
+        "layers": 2,
+        "learning_rate": 0.00035,
+        "max_epochs": 2,
+        "name": "width24",
+        "token_hours": 4,
+        "width": 24
+      },
+      {
+        "attention_dropout": 0.0,
+        "dropout": 0.1,
+        "feedforward_size": 64,
+        "heads": 4,
+        "layers": 2,
+        "learning_rate": 0.00025,
+        "max_epochs": 2,
+        "name": "width32",
+        "token_hours": 4,
+        "width": 32
+      }
+    ]
+  },
+  "status": "running",
+  "torch": "2.9.1+cpu",
+  "trainer_sha256": "b8d33fefced3211e3512892b317c833532ee50ddcfb42a3aabd0017222f6f975",
+  "trials": [
+    {
+      "best_epoch": 1,
+      "best_validation_macro_nmae_pct": 7.929602794344481,
+      "epochs": [
+        {
+          "epoch": 1,
+          "training_mae_scaled": 0.10314303099352744,
+          "training_rows": 2026232,
+          "training_seconds": 1125.9335639000055,
+          "validation_macro_nmae_pct": 7.929602794344481,
+          "validation_rows": 338066,
+          "validation_seconds": 36.33673959999578
+        }
+      ],
+      "name": "width24",
+      "status": "running",
+      "trainable_parameters": 12769
+    }
+  ],
+  "zone_category_order": [
+    "AL",
+    "AT",
+    "BA",
+    "BE",
+    "BG",
+    "CH",
+    "CZ",
+    "DE-LU",
+    "DK1",
+    "DK2",
+    "EE",
+    "ES",
+    "FI",
+    "FR",
+    "GB",
+    "GR",
+    "HR",
+    "HU",
+    "IE-SEM",
+    "IT-CALA",
+    "IT-CNOR",
+    "IT-CSUD",
+    "IT-NORD",
+    "IT-SARD",
+    "IT-SICI",
+    "IT-SUD",
+    "LT",
+    "LV",
+    "NL",
+    "NO1",
+    "NO2",
+    "NO3",
+    "NO4",
+    "NO5",
+    "PL",
+    "PT",
+    "SE1",
+    "SE2",
+    "SE3",
+    "SE4"
+  ]
+}

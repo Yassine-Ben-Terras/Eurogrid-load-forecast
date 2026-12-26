@@ -32,3 +32,5 @@ Checkpoint hashes and epoch metadata were checked for both trials. The compariso
 ## EXP-03 — Transformer CPU profiling
 
 The first Transformer run was interrupted after at least 192,000 training targets and before its first completed epoch. A two-thread replay of 384 actual DK2 training windows measured median forward and backward times of 1.663 seconds with one hour per token and attention dropout 0.1, and 0.282 seconds with four hours per token and attention dropout zero. The revised variant activated the CPU flash attention kernel. The profile measures both changes together and excludes optimization steps, validation and cohort traversal. [Benchmark measurements](results/diagnostics/transformer_cpu_attention/grouping_benchmark.json)
+
+The 24-wide trial in the revised run completed its first epoch on all 2,026,232 training and 338,066 validation targets, recording 7.930% validation macro nMAE, 1,125.93 seconds of fitting and 36.34 seconds of validation. This is an intermediate checkpoint. Selection follows the two scheduled trials. [Epoch record](experiments/transformer-20261226T210436Z/run.json)

@@ -38,6 +38,6 @@
 
 ### Next gate
 
-Finish Transformer training and verify the complete three-model validation comparison. The 2026 test partition remains reserved for the frozen final protocol and late Italian source refresh.
+The revised Transformer's first epoch used the full training and validation cohorts and scored 7.930% validation macro nMAE. Finish both trials and replay the selected checkpoint before the three-model comparison. The 2026 test partition remains reserved for the frozen final protocol and late Italian source refresh.
 
 See [roadmap](docs/ROADMAP.md), [decisions](DECISIONS.md), [limitations](LIMITATIONS.md) and [experiment log](EXPERIMENT_LOG.md).
