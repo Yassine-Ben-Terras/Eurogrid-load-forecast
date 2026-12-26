@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: If you use this software, please cite this repository.
+title: EuroGrid Load Forecast
+type: software
+authors:
+  - given-names: Yassine
+    family-names: Ben Terras
+version: 0.1.0
+keywords:
+  - electricity demand forecasting
+  - European bidding zones
+  - time series
+  - LightGBM
+  - PyTorch

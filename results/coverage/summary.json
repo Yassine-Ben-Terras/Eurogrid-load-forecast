@@ -1,0 +1,52 @@
+{
+  "acquisition_audit_utc": "2026-12-26T13:02:55.539784+00:00",
+  "by_split": {
+    "test": {
+      "candidate_zone_hours": 320640,
+      "incomplete_hour": 28,
+      "missing_load": 16213,
+      "nonpositive_load": 2,
+      "outside_evidenced_zone_bounds": 46,
+      "valid": 304351,
+      "zones_with_valid_targets": 38
+    },
+    "train": {
+      "candidate_zone_hours": 2086777,
+      "incomplete_hour": 44,
+      "missing_load": 59553,
+      "nonpositive_load": 929,
+      "outside_evidenced_zone_bounds": 19,
+      "valid": 2026232,
+      "zones_with_valid_targets": 40
+    },
+    "validation": {
+      "candidate_zone_hours": 350400,
+      "incomplete_hour": 3,
+      "missing_load": 12331,
+      "nonpositive_load": 0,
+      "outside_evidenced_zone_bounds": 0,
+      "valid": 338066,
+      "zones_with_valid_targets": 39
+    }
+  },
+  "candidate_zones": 40,
+  "development_feature_id": "76dae373d7e89d8b8ce1c33ab2f0a76dc12fda1df2c0fa445e9ec600d4e7210a",
+  "hourly_dataset_id": "5465f2bf8936d853576cc8161be4d2ef3f53f64618e777fc8397210c1b37c04a",
+  "requests": {
+    "load": {
+      "no_data_requests": 40,
+      "planned_requests": 1429,
+      "retrieved_requests": 1389
+    },
+    "weather": {
+      "no_data_requests": 0,
+      "planned_requests": 1273,
+      "retrieved_requests": 1273
+    }
+  },
+  "source_manifest_sha256": {
+    "load": "09aa6806cf6544172b7fc50c55d0883818a25ffb3821d7658d3e20ced9207593",
+    "weather": "6c76a2e7c9c5aa7488e51aa5ff32ec59aa1626be1d1b4a5b639d0d5e44f602cf"
+  },
+  "test_status": "mechanical coverage of the original snapshot; no holdout scoring"
+}

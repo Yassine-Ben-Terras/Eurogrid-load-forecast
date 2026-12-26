@@ -44,7 +44,7 @@ The first prepared snapshot below is preserved for the original development runs
 
 The revised preparation applies a broad 100–4,000 MW plausibility screen to Bosnia and Herzegovina using training-period regulator evidence. The screen preserves the 237 MW ENTSO-E observation during the independently documented June 2024 regional blackout. The regulator reports 246 MW at its exceptional minimum. The first snapshot contains 19 positive training hours outside the declared screen. Confirmed exceedances are recorded separately with their source values and kept missing in model inputs and targets. Other unusual positive records remain flagged for investigation until corroborating evidence supports an exclusion. [SERC 2024 system-load history](https://www.derk.ba/DocumentsPDFs/BIH-SERC-Annual-Report-2024.pdf#page=40)
 
-The [hourly dataset manifest](data/processed/hourly-f9e01de11dcc3a34/manifest.json) records 120 zone-and-split Parquet files. Independent Parquet metadata checks reconciled every file and quality category to 2,757,817 candidate hours.
+The first local hourly manifest at `data/processed/hourly-f9e01de11dcc3a34/manifest.json` records 120 zone-and-split Parquet files. Independent Parquet metadata checks reconciled every file and quality category to 2,757,817 candidate hours.
 
 | Split | Candidate hours | Valid targets | Missing load | Incomplete | Nonpositive |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -56,7 +56,7 @@ The 929 nonpositive training hours came from Bosnia and Herzegovina (927) and we
 
 ## Source-quality-reviewed hourly snapshot
 
-The [revised dataset manifest](data/processed/hourly-5465f2bf8936d853/manifest.json) and both quarantine artifacts passed independent checksum and row-count verification. The scientific scope and candidate timeline remain 2,757,817 hours. Exactly two hourly Parquet files changed, both for Bosnia and Herzegovina. The validation files and all other zone files are byte-identical to their original versions.
+The revised local dataset manifest and both quarantine artifacts passed independent checksum and row-count verification. The published coverage export records the dataset ID, source fingerprints and aggregate counts. The scientific scope and candidate timeline remain 2,757,817 hours. Exactly two hourly Parquet files changed, both for Bosnia and Herzegovina. The validation files and all other zone files are byte-identical to their original versions. [Coverage export](results/coverage/summary.json)
 
 | Split | Candidate hours | Valid targets | Source-evidenced exclusions added |
 | --- | ---: | ---: | ---: |
