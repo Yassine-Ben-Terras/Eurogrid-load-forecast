@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+data/raw/
+data/interim/
+data/processed/
+data/manifests/
+checkpoints/
+results/predictions/
+*.pt

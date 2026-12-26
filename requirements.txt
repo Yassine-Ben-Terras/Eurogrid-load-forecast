@@ -1,0 +1,9 @@
+-r requirements-acquisition.txt
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.16.3
+pyarrow==22.0.0
+lightgbm==4.6.0
+matplotlib==3.10.8
+scikit-learn==1.7.2
+pytest==9.0.2

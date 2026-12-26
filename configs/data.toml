@@ -1,0 +1,17 @@
+[study]
+start = 2019-01-01
+validation_start = 2025-01-01
+test_start = 2026-01-01
+end_exclusive = 2026-12-01
+expected_zone_min = 30
+expected_zone_max = 40
+
+[acquisition]
+data_root = "data"
+zone_file = "configs/zones.csv"
+weather_chunk_months = 3
+load_chunk_months = 3
+load_monthly_until = 2019-07-01
+load_workers = 12
+timeout_seconds = 45
+max_attempts = 4

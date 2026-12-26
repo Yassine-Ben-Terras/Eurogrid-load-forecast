@@ -1,0 +1,2 @@
+# Python 3.12 standard library and bundled Windows IANA timezone fallback.
+tzdata==2026.2
