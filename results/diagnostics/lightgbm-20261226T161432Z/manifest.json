@@ -1,0 +1,17 @@
+{
+  "conditions": [
+    "local_hour",
+    "local_month",
+    "season",
+    "operating_period",
+    "demand_level",
+    "load_delay_hours"
+  ],
+  "data_id": "5465f2bf8936d853576cc8161be4d2ef3f53f64618e777fc8397210c1b37c04a",
+  "generated_utc": "2026-12-26T16:34:25.127204+00:00",
+  "observations": 338066,
+  "operating_period": "weekday target hours 08\u201319 local inclusive",
+  "p99_cutoffs": "per-zone 2019\u20132024 quantiles",
+  "run_id": "lightgbm-20261226T161432Z",
+  "split": "validation"
+}

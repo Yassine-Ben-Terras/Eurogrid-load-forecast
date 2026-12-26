@@ -16,7 +16,7 @@
 
 **Revised data and feature gates verified.** Hourly version `hourly-5465f2bf8936d853` preserves the full candidate grid and has 2,668,649 valid targets. The revised feature version `features-76dae373d7e89d8b` retains all 2,026,232 training and 338,066 validation targets. Training-only EDA was rerun. All 16 tests passed, including direct replay of the rejected observations and the preserved 2024 blackout hour.
 
-**Phase 5 — GRU training on the revised cohort.** CPU run `gru-20261226T162136Z` started epoch one. The encoder-only Transformer passed forward, backward and padding-isolation tests on real data and is next in the training order.
+**Phase 5 — GRU training on the revised cohort.** CPU run `gru-20261226T162136Z` completed its first full epoch and checkpoint with 7.885% macro nMAE on all 338,066 validation targets. Training continues under the declared two-trial budget. The encoder-only Transformer passed forward, backward and padding-isolation tests on real data and is next in the training order.
 
 | Environment item | Observed |
 | --- | --- |
