@@ -72,3 +72,11 @@ $features = Get-ChildItem '.\data\processed' -Directory -Filter 'features-*' | S
 ~~~
 
 See the [development forecast protocol](docs/FORECAST_PROTOCOL.md) for the availability assumptions and split rules. The baseline saves two full-data trials, the selected checkpoint, keyed validation predictions, metric tables and figures. The held-out 2026 partition stays sealed during development.
+
+## Train the GRU
+
+~~~powershell
+& $python scripts/train_gru.py $features.FullName
+~~~
+
+The GRU uses lazy sequence batches and the same eligible targets and validation criterion as LightGBM. Its two initial candidates use widths of 32 and 48 to fit the observed CPU budget, keeping all elapsed epochs full-cohort. Each epoch records train and validation counts, loss, timing and checkpoint metadata.

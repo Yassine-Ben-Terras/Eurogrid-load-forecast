@@ -1,0 +1,25 @@
+# CPU-sized models use the full eligible training cohort in each epoch.
+[training]
+batch_size = 512
+cpu_threads = 2
+seed = 42
+patience = 2
+weight_decay = 0.0001
+gradient_clip = 1.0
+device = "auto"
+
+[[trials]]
+name = "hidden32"
+hidden_size = 32
+layers = 1
+dropout = 0.1
+learning_rate = 0.001
+max_epochs = 3
+
+[[trials]]
+name = "hidden48"
+hidden_size = 48
+layers = 1
+dropout = 0.1
+learning_rate = 0.0007
+max_epochs = 3
