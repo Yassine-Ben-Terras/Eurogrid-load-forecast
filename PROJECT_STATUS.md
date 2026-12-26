@@ -10,11 +10,13 @@
 
 **Phase 3 — development feature gate passed.** Dataset `features-c26802e079cbe79a` retains all 2,026,251 valid training targets and 338,066 valid validation targets. Eleven tests passed, including future-input isolation, validation context alignment, geography isolation and refusal to read the holdout for development. The [forecast protocol](docs/FORECAST_PROTOCOL.md) records the source-aware publication delays and missing-history treatment.
 
-**Phase 4 — LightGBM progress check completed.** Run `lightgbm-20261226T132353Z` trained two full-data trials and selected the 63-leaf configuration at iteration 308. Independent verification matched every saved 2025 prediction key and measured target and recomputed 7.070% macro nMAE, 9.645% macro nRMSE, 455.34 MW pooled MAE and 1,106.54 MW pooled RMSE. See the [January 5 progress check](reports/progress_2027-01-05.md).
+**Phase 4 — revised LightGBM progress check completed.** Run `lightgbm-20261226T161432Z` trained two full-data trials and selected the 63-leaf configuration at iteration 310. Independent verification matched every saved 2025 prediction key and measured target and recomputed 7.095% macro nMAE, 9.690% macro nRMSE, 456.32 MW pooled MAE and 1,107.61 MW pooled RMSE. See the [January 5 progress check](reports/progress_2027-01-05.md).
 
-**Source quality gate reopened.** A fresh ENTSO-E query reproduced load readings that conflict with the Bosnia and Herzegovina regulator's historical range. The original GRU run `gru-20261226T154957Z` stopped before completing an epoch. The original LightGBM run remains a preliminary benchmark on the first snapshot. Hourly preparation, features, and model fitting are being repeated on the revised cohort. The encoder-only Transformer passed forward, backward and padding-isolation tests on real development data.
+**Source quality review.** A fresh ENTSO-E query reproduced load readings that conflict with the Bosnia and Herzegovina regulator's historical range. The original GRU run `gru-20261226T154957Z` stopped before completing an epoch. The original LightGBM run `lightgbm-20261226T132353Z` is preserved as an audit benchmark on the first snapshot.
 
-**Revised data and feature gates verified.** Hourly version `hourly-5465f2bf8936d853` preserves the full candidate grid and has 2,668,649 valid targets. The revised feature version `features-76dae373d7e89d8b` retains all 2,026,232 training and 338,066 validation targets. Training-only EDA was rerun. All 16 tests passed, including direct replay of the rejected observations and the preserved 2024 blackout hour. The LightGBM refit uses the original two-trial configuration.
+**Revised data and feature gates verified.** Hourly version `hourly-5465f2bf8936d853` preserves the full candidate grid and has 2,668,649 valid targets. The revised feature version `features-76dae373d7e89d8b` retains all 2,026,232 training and 338,066 validation targets. Training-only EDA was rerun. All 16 tests passed, including direct replay of the rejected observations and the preserved 2024 blackout hour.
+
+**Phase 5 — GRU training on the revised cohort.** CPU run `gru-20261226T162136Z` started epoch one. The encoder-only Transformer passed forward, backward and padding-isolation tests on real data and is next in the training order.
 
 | Environment item | Observed |
 | --- | --- |
@@ -36,6 +38,6 @@
 
 ### Next gate
 
-Verify the revised cohort and refit the LightGBM baseline before restarting GRU and Transformer training. The 2026 test partition remains reserved for the frozen final protocol and late Italian source refresh.
+Finish GRU and Transformer training and verify their common-cohort validation comparisons. The 2026 test partition remains reserved for the frozen final protocol and late Italian source refresh.
 
 See [roadmap](docs/ROADMAP.md), [decisions](DECISIONS.md), [limitations](LIMITATIONS.md) and [experiment log](EXPERIMENT_LOG.md).
