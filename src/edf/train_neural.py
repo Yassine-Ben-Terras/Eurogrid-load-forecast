@@ -84,17 +84,18 @@ def train_epoch(model, cohort, optimizer, device, training, seed, epoch):
 @torch.inference_mode()
 def forecasts(model, cohort, device, size):
     model.eval()
-    output = np.empty(cohort.manifest["target_counts"]["validation"], dtype=np.float32)
+    split = cohort.evaluation_split
+    output = np.empty(cohort.manifest["target_counts"][split], dtype=np.float32)
     cursor = 0
-    for positions in cohort.batches("validation", size):
+    for positions in cohort.batches(split, size):
         history, mask, static, zones, _ = cohort.batch(positions, device)
         prediction = model(history, mask, static, zones).cpu().numpy()
         if prediction.shape != (len(positions),) or not np.isfinite(prediction).all():
-            raise ValueError("Invalid neural validation output")
+            raise ValueError("Invalid neural evaluation output")
         output[cursor:cursor + len(positions)] = prediction
         cursor += len(positions)
     if cursor != len(output):
-        raise ValueError("Validation forecast count differs from eligible rows")
+        raise ValueError("Evaluation forecast count differs from eligible rows")
     return output
 
 

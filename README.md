@@ -95,3 +95,25 @@ $transformerRun = 'transformer-20261226T210436Z'
 ~~~
 
 These IDs identify the runs reported here. Use the IDs printed by your training commands for a new reproduction. Run the timing command with other model jobs stopped. Both controls verify the 2025 cohort before producing their outputs.
+
+## Run the frozen holdout
+
+`experiments/final-freeze.json` identifies the validation-selected global checkpoints, the local LightGBM control, the feature manifest and every source request to refresh. The freeze command takes the feature path, local run ID and three primary run IDs. It validates the development artifacts and refuses to overwrite a different freeze.
+
+~~~powershell
+& $python scripts/refresh_holdout.py --plan
+~~~
+
+The refresh and holdout evaluator both refuse to run before 00:00 UTC on January 10, 2027. After the source revision window, use the locally configured ENTSO-E token and run these commands in sequence.
+
+~~~powershell
+& $python scripts/refresh_holdout.py
+if ($LASTEXITCODE -ne 0) { throw 'Holdout source refresh failed' }
+$preparation = & $python scripts/prepare_hourly.py --data-root 'data\interim\holdout-vintage' --output-root 'data\processed'
+if ($LASTEXITCODE -ne 0) { throw 'Holdout preparation failed' }
+$finalHourly = $preparation | Select-Object -Last 1
+& $python scripts/evaluate_holdout.py $finalHourly
+if ($LASTEXITCODE -ne 0) { throw 'Frozen holdout evaluation failed' }
+~~~
+
+The refreshed vintage uses a separate directory and retains the original source snapshots. Evaluation verifies the post-window request inventory and the unchanged development data. It writes model summaries, zone metrics, checksums and keyed predictions to the ignored `results/predictions/final-holdout` directory in one operation and refuses to overwrite a completed evaluation.

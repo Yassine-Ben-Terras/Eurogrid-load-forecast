@@ -1,0 +1,248 @@
+{
+  "data_config": {
+    "file": "configs/data.toml",
+    "sha256": "8612f11113a17b4e4c74d64b7a47f208bca34f5f5c81b189292fce38e20af11a"
+  },
+  "development_dataset_id": "5465f2bf8936d853576cc8161be4d2ef3f53f64618e777fc8397210c1b37c04a",
+  "feature_id": "76dae373d7e89d8b8ce1c33ab2f0a76dc12fda1df2c0fa445e9ec600d4e7210a",
+  "feature_manifest": {
+    "file": "data/processed/features-76dae373d7e89d8b/manifest.json",
+    "sha256": "952f502c02401e1c6c82b45d78bef59075ecf5354962c24009ef26a9f7a16dd5"
+  },
+  "frozen_utc": "2026-12-26T22:38:51.695635+00:00",
+  "horizon_hours": 1,
+  "italian_revision_refresh": {
+    "not_before_utc": "2027-01-10T00:00:00+00:00",
+    "request_keys": [
+      "20261001T0000-5c01f5c11310b365",
+      "20261001T0000-2b990b696cfc729e",
+      "20261001T0000-b7649fa283bff191",
+      "20261001T0000-5ff57cee46a0ae79",
+      "20261001T0000-78cb5a8ff4c073fb",
+      "20261001T0000-0cbcc093f2389e53",
+      "20261001T0000-7745ba5cf813ec8b"
+    ]
+  },
+  "local_control": {
+    "checkpoints": {
+      "AL": {
+        "file": "checkpoints/lightgbm-local-20261226T222839Z/AL.txt",
+        "sha256": "d2bb6527dd63e4e6746b9787ebc247d138148f9e4c6296f75ab5a06ecbc1cfdf"
+      },
+      "AT": {
+        "file": "checkpoints/lightgbm-local-20261226T222839Z/AT.txt",
+        "sha256": "a304d34a0ddb386c010c1395c13864d671fc95e68acb1dc8b20066ba5ad39442"
+      },
+      "BA": {
+        "file": "checkpoints/lightgbm-local-20261226T222839Z/BA.txt",
+        "sha256": "b7cc6120028a64624d6e8f68cb96cfb0b7538d66b8ee7a16e397dd93c15a7194"
+      },
+      "BE": {
+        "file": "checkpoints/lightgbm-local-20261226T222839Z/BE.txt",
+        "sha256": "3252b6467b1e6cd322529870eabd0a991397d2129a66e31d0bf86aaafb99e9d7"
+      },
+      "BG": {
+        "file": "checkpoints/lightgbm-local-20261226T222839Z/BG.txt",
+        "sha256": "5afb44b55b27b5d3581f85e5d20c5687c08ed89daace268275bb5484119c4480"
+      },
+      "CH": {
+        "file": "checkpoints/lightgbm-local-20261226T222839Z/CH.txt",
+        "sha256": "a557621ab7fdc5fd1dc5afa9d2d43f6aae233ff4b3ccb23f8a7828b3c403d0d0"
+      },
+      "CZ": {
+        "file": "checkpoints/lightgbm-local-20261226T222839Z/CZ.txt",
+        "sha256": "0be941a5f9da5ca38e0a818178dca7470e0b916e9ecf9a267f1b43bcda8e50d4"
+      },
+      "DE-LU": {
+        "file": "checkpoints/lightgbm-local-20261226T222839Z/DE-LU.txt",
+        "sha256": "581fb720a365dfcf004176167e7770dc5622351803c85f48785646564bd6dd89"
+      },
+      "DK1": {
+        "file": "checkpoints/lightgbm-local-20261226T222839Z/DK1.txt",
+        "sha256": "59c209b2ab5dc4137ef86d09ecde2a25e40342c78c758ef98191a39b641ea768"
+      },
+      "DK2": {
+        "file": "checkpoints/lightgbm-local-20261226T222839Z/DK2.txt",
+        "sha256": "8f3b398e2415e3fac17c3f6ebb2a7041fb54759740f2d422017895ff2ca9b07b"
+      },
+      "EE": {
+        "file": "checkpoints/lightgbm-local-20261226T222839Z/EE.txt",
+        "sha256": "1cfea7fc3ea3369e7afef7c5e3baa353c9244ebd3b3ba34fbac396175d9bddab"
+      },
+      "ES": {
+        "file": "checkpoints/lightgbm-local-20261226T222839Z/ES.txt",
+        "sha256": "074d1fab39c513d352386e0eacd606f52367e78d943e3e577d6074a4ff4996b7"
+      },
+      "FI": {
+        "file": "checkpoints/lightgbm-local-20261226T222839Z/FI.txt",
+        "sha256": "de5d6a95d46d0e430605fbc0fce7b6f82c3a283e1267cc785af8f4eae87b7ad6"
+      },
+      "FR": {
+        "file": "checkpoints/lightgbm-local-20261226T222839Z/FR.txt",
+        "sha256": "0eab72e49493fed398409440a199c3fbee6a2855d1928df543c662c516f3f33a"
+      },
+      "GB": {
+        "file": "checkpoints/lightgbm-local-20261226T222839Z/GB.txt",
+        "sha256": "6b40668e07759513de5d24952b02c295d9c31aea47db5948204f6a180063a807"
+      },
+      "GR": {
+        "file": "checkpoints/lightgbm-local-20261226T222839Z/GR.txt",
+        "sha256": "1ba4cea7ff2969f33cf5b6d2066184eb96b3187be824c7117509b9ea4df7d27c"
+      },
+      "HR": {
+        "file": "checkpoints/lightgbm-local-20261226T222839Z/HR.txt",
+        "sha256": "42c229028a2fed4e3c8bfc13d2706496bc6b551a9bc656449b593234b0c7e81d"
+      },
+      "HU": {
+        "file": "checkpoints/lightgbm-local-20261226T222839Z/HU.txt",
+        "sha256": "4fea3fb58b06c2be8a6a57439dfa782cdfffa626a44146641bebe3911dcdccaf"
+      },
+      "IE-SEM": {
+        "file": "checkpoints/lightgbm-local-20261226T222839Z/IE-SEM.txt",
+        "sha256": "27b49e805484924e4086312d4adf9031c9facd8512727114363166b26a9d5438"
+      },
+      "IT-CALA": {
+        "file": "checkpoints/lightgbm-local-20261226T222839Z/IT-CALA.txt",
+        "sha256": "3a07b89fef43cffcbd92582018eff965dedb4b8dad42901c6203d93719068ef2"
+      },
+      "IT-CNOR": {
+        "file": "checkpoints/lightgbm-local-20261226T222839Z/IT-CNOR.txt",
+        "sha256": "580278aae1362e65a31ec2fc57730cb48ffca177f495a7d6edede67696e43ba4"
+      },
+      "IT-CSUD": {
+        "file": "checkpoints/lightgbm-local-20261226T222839Z/IT-CSUD.txt",
+        "sha256": "13c895fe0f62372c9c70525d37f87977ed7b806ca896460b776b7bd7fc9c01c9"
+      },
+      "IT-NORD": {
+        "file": "checkpoints/lightgbm-local-20261226T222839Z/IT-NORD.txt",
+        "sha256": "635037fd0272b3471868725ad07f899d09dacc83d99dd44345082bda269a3184"
+      },
+      "IT-SARD": {
+        "file": "checkpoints/lightgbm-local-20261226T222839Z/IT-SARD.txt",
+        "sha256": "3a09bfd071dddb808fbb4ffd3e9777db7264197303d581676f9f725e64580ac1"
+      },
+      "IT-SICI": {
+        "file": "checkpoints/lightgbm-local-20261226T222839Z/IT-SICI.txt",
+        "sha256": "ff9e42d5935b9fc682c574a649ac08ac95f48e0bf98c137ed84397e2f63863cc"
+      },
+      "IT-SUD": {
+        "file": "checkpoints/lightgbm-local-20261226T222839Z/IT-SUD.txt",
+        "sha256": "b6305d51e89f8b098b40566e9298ee8a44abeca223b54c18041f5dc5300ae2bd"
+      },
+      "LT": {
+        "file": "checkpoints/lightgbm-local-20261226T222839Z/LT.txt",
+        "sha256": "ab3b185333ad0af596c2a31fcdaab4b7509ea2e45d3f83b08732d61149c145b0"
+      },
+      "LV": {
+        "file": "checkpoints/lightgbm-local-20261226T222839Z/LV.txt",
+        "sha256": "4ba96aa9127ea9681cde52baa20f12b8baa4f887e536b89649d8fe5c143b5a02"
+      },
+      "NL": {
+        "file": "checkpoints/lightgbm-local-20261226T222839Z/NL.txt",
+        "sha256": "9d65c52611460e26e9bfe1affa27465a86b71a05251f1ac4f2842445edcea0e6"
+      },
+      "NO1": {
+        "file": "checkpoints/lightgbm-local-20261226T222839Z/NO1.txt",
+        "sha256": "37da7b78a4ebd2f42f6d258f75a9f8e1dc636e4ab702ea1191db77668f94dfd4"
+      },
+      "NO2": {
+        "file": "checkpoints/lightgbm-local-20261226T222839Z/NO2.txt",
+        "sha256": "2e0433c1f44ccc31b3f82cb8cc2cd7f1b9f713243e19efe70e2e1acdd283bf20"
+      },
+      "NO3": {
+        "file": "checkpoints/lightgbm-local-20261226T222839Z/NO3.txt",
+        "sha256": "5f8fc7b4c45bc046e8d0be55a12730614438b8219332a566cfb8d2f600692869"
+      },
+      "NO4": {
+        "file": "checkpoints/lightgbm-local-20261226T222839Z/NO4.txt",
+        "sha256": "688c1cd22f9a630b960278f41cfa88844ad79f49b60a4bc470fca730780e69f4"
+      },
+      "NO5": {
+        "file": "checkpoints/lightgbm-local-20261226T222839Z/NO5.txt",
+        "sha256": "7aba8855b750d2c62fe3c07f5032fe04e4d890f2ceae23d4b367f0fd64302bd2"
+      },
+      "PL": {
+        "file": "checkpoints/lightgbm-local-20261226T222839Z/PL.txt",
+        "sha256": "a09d5b5aa07f5f5af7cd561e114f70cac9f97d626b208203ad21079ef6e7e8aa"
+      },
+      "PT": {
+        "file": "checkpoints/lightgbm-local-20261226T222839Z/PT.txt",
+        "sha256": "6d5bde3cab172236594c65e62c92aeefaf9cd35f7cc84185351f6e7d11a53a27"
+      },
+      "SE1": {
+        "file": "checkpoints/lightgbm-local-20261226T222839Z/SE1.txt",
+        "sha256": "badb6a39aadbd611000fabf2da0bb9fcece7ae503d8219100cbd6e1b86f2d052"
+      },
+      "SE2": {
+        "file": "checkpoints/lightgbm-local-20261226T222839Z/SE2.txt",
+        "sha256": "eb6064f3945042311a20a1c5f33d1b41f92986d44d660bfab118cf4fe4fdc081"
+      },
+      "SE3": {
+        "file": "checkpoints/lightgbm-local-20261226T222839Z/SE3.txt",
+        "sha256": "1daa079e120e0e0913ed34a220c64a89858dbcb89547ac03354b0c62827b3507"
+      },
+      "SE4": {
+        "file": "checkpoints/lightgbm-local-20261226T222839Z/SE4.txt",
+        "sha256": "2d5563d513a9c6391101a37b28dc67e978298eb4c08fb14067b08e7773c4077c"
+      }
+    },
+    "run_id": "lightgbm-local-20261226T222839Z",
+    "run_record": {
+      "file": "experiments/lightgbm-local-20261226T222839Z/run.json",
+      "sha256": "a2dbfbbf94d2ec921eccac0cb2b86ef3503537913521b37a2e9c609416f1b4aa"
+    }
+  },
+  "metrics": [
+    "macro_nmae_pct",
+    "macro_nrmse_pct",
+    "pooled_mae_mw",
+    "pooled_rmse_mw"
+  ],
+  "primary": {
+    "GRU": {
+      "checkpoint": {
+        "file": "checkpoints/gru-20261226T162136Z/hidden48-best.pt",
+        "sha256": "6bc35377f5e967e1bfd904f6e0b5b13b26484a0c36061adc20bdb818c92c49b0"
+      },
+      "run_id": "gru-20261226T162136Z",
+      "run_record": {
+        "file": "experiments/gru-20261226T162136Z/run.json",
+        "sha256": "77be0d9d4d075458987fef86dd047b89e12662656584a5b6376a1f836631be9a"
+      },
+      "trial": "hidden48"
+    },
+    "LightGBM": {
+      "checkpoint": {
+        "file": "checkpoints/lightgbm-20261226T161432Z/model.txt",
+        "sha256": "03ced746c8b66090abc46aefb09c83a1513f37f146e4f93af7bd965636647d70"
+      },
+      "run_id": "lightgbm-20261226T161432Z",
+      "run_record": {
+        "file": "experiments/lightgbm-20261226T161432Z/run.json",
+        "sha256": "04c269310ba0f68319a01ea4c020c0e3b809829d43c6c903ad0b2f3a1f0cfd10"
+      },
+      "trial": "leaves63"
+    },
+    "Transformer": {
+      "checkpoint": {
+        "file": "checkpoints/transformer-20261226T210436Z/width24-best.pt",
+        "sha256": "15ff7567bae2f3a4ead2788e5f96331fa62e13fc924ad438b02ed890419d164d"
+      },
+      "run_id": "transformer-20261226T210436Z",
+      "run_record": {
+        "file": "experiments/transformer-20261226T210436Z/run.json",
+        "sha256": "cd25b874bb470108bd0d731ef046d20f92ca79e20a13e823c4b60d5e0f3e5f37"
+      },
+      "trial": "width24"
+    }
+  },
+  "selection_partition": "validation",
+  "test_end_exclusive_utc": "2026-12-01T00:00:00+00:00",
+  "test_start_utc": "2026-01-01T00:00:00+00:00",
+  "validation_targets": 338066,
+  "version": 1,
+  "zone_inventory": {
+    "file": "configs/zones.csv",
+    "sha256": "72fd623da577aec80d1954f985bbac584f2d1e449393995812766643442db663"
+  }
+}

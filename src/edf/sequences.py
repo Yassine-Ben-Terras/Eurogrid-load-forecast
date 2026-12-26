@@ -16,6 +16,9 @@ GRID_COLUMNS = (
 
 
 class SequenceCohort:
+    splits = ("train", "validation")
+    evaluation_split = "validation"
+
     def __init__(self, root):
         self.manifest = json.loads((root / "manifest.json").read_bytes())
         history = self.manifest["availability_and_history"]["history"]
@@ -28,8 +31,8 @@ class SequenceCohort:
         chunks = {name: [] for name in (
             "load", "calendar", "static", "history_end", "history_span", "zone_code", "zone_start",
         )}
-        positions = {"train": [], "validation": []}
-        validation = []
+        positions = {split: [] for split in self.splits}
+        evaluation = []
         offset = 0
         for code, zone in enumerate(self.zones):
             frames = [self._read(root, index[zone, split], split) for split in positions]
@@ -79,37 +82,42 @@ class SequenceCohort:
             for split, part in zip(positions, frames):
                 eligible = part["target_scaled"].notna().to_numpy()
                 positions[split].append(np.flatnonzero(eligible) + offset + split_start)
-                if split == "validation":
-                    validation.append(part.loc[eligible, ["zone", "target_time_utc", "issue_utc", "target_mw"]])
+                if split == self.evaluation_split:
+                    evaluation.append(part.loc[eligible, ["zone", "target_time_utc", "issue_utc", "target_mw"]])
                 split_start += len(part)
             offset += len(frame)
 
         for name, values in chunks.items():
             setattr(self, name, np.concatenate(values, axis=0))
         self.positions = {split: np.concatenate(values) for split, values in positions.items()}
-        self.validation = pd.concat(validation, ignore_index=True).rename(columns={"target_mw": "actual_mw"})
+        self.evaluation = pd.concat(evaluation, ignore_index=True).rename(columns={"target_mw": "actual_mw"})
+        if self.evaluation_split == "validation":
+            self.validation = self.evaluation
         for split, values in self.positions.items():
             if len(values) != self.manifest["target_counts"][split] or not np.isfinite(self.load[values]).all():
                 raise ValueError(f"Invalid neural sample cohort in {split}")
-        if self.validation.duplicated(["zone", "target_time_utc"]).any():
-            raise ValueError("Duplicate validation forecast keys")
+        if self.evaluation.duplicated(["zone", "target_time_utc"]).any():
+            raise ValueError("Duplicate evaluation forecast keys")
 
-    @staticmethod
-    def _read(root, row, split):
+    def _read(self, root, row, split):
         path = (root / row["file"]).resolve()
-        if row["split"] != split or path.parent != (root / split).resolve():
-            raise ValueError("Sequence development found an unexpected split path")
+        if split not in self.splits or row["split"] != split or path.parent != (root / split).resolve():
+            raise ValueError("Sequence cohort found an unexpected split path")
         if sha256(path.read_bytes()).hexdigest() != row["sha256"]:
             raise ValueError("Sequence feature checksum mismatch")
         frame = pd.read_parquet(path, columns=list(GRID_COLUMNS))
         if len(frame) != row["grid_rows"] or not frame["zone"].eq(row["zone"]).all():
             raise ValueError("Sequence data disagree with the manifest")
         times = frame["target_time_utc"]
-        correct = times < SPLIT_BOUNDARY if split == "train" else times.between(
-            SPLIT_BOUNDARY, TEST_BOUNDARY, inclusive="left",
-        )
+        if split == "train":
+            correct = times < SPLIT_BOUNDARY
+        elif split == "validation":
+            correct = times.between(SPLIT_BOUNDARY, TEST_BOUNDARY, inclusive="left")
+        else:
+            correct = times.between(TEST_BOUNDARY, pd.Timestamp(self.manifest["test_end_exclusive_utc"]),
+                                    inclusive="left")
         if not correct.all() or not (times - frame["issue_utc"]).eq(pd.Timedelta(hours=1)).all():
-            raise ValueError("Invalid development timestamp")
+            raise ValueError("Invalid sequence grid timestamp")
         return frame
 
     def batch(self, positions, device):
