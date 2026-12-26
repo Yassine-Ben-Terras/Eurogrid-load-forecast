@@ -3,8 +3,8 @@
 | ID | Scope | Status | Evidence |
 | --- | --- | --- | --- |
 | EXP-01 | LightGBM | Revised-cohort validation completed | [Run metadata](experiments/lightgbm-20261226T161432Z/run.json), [validation metrics](results/metrics/lightgbm-20261226T161432Z/validation_summary.json) |
-| EXP-02 | PyTorch GRU | Revised-cohort training in progress | [Run metadata](experiments/gru-20261226T162136Z/run.json), [interrupted original run](experiments/gru-20261226T154957Z/run.json) |
-| EXP-03 | PyTorch encoder-only Transformer | Model and padding checks passed | Training pending |
+| EXP-02 | PyTorch GRU | Revised-cohort validation completed | [Run metadata](experiments/gru-20261226T162136Z/run.json), [common-cohort comparison](results/comparisons/validation-91e87297dbd45391/models.csv), [interrupted original run](experiments/gru-20261226T154957Z/run.json) |
+| EXP-03 | PyTorch encoder-only Transformer | CPU trials in progress | [Run metadata](experiments/transformer-20261226T205003Z/run.json) |
 | EXP-04 | Weather ablation | Pending issuance provenance | No run |
 | EXP-05 | Local versus global | Pending core runs | No run |
 | EXP-06 | History-length sensitivity | Pending core runs and compute check | No run |
@@ -22,3 +22,9 @@ The serialized checkpoint reproduced the saved predictions. Independent evaluati
 ## EXP-01 — source-quality-reviewed replay
 
 Run `lightgbm-20261226T161432Z` refitted the same configuration on the revised training cohort of 2,026,232 targets. Independent checks verified unchanged validation keys and measurements, unchanged settings, the selected checkpoint and the saved prediction metrics. The 63-leaf trial selected iteration 310 and scored 7.095% macro nMAE and 9.690% macro nRMSE. Pooled MAE and RMSE were 456.32 MW and 1,107.61 MW. The 31-leaf trial selected iteration 225 with 7.245% macro nMAE. Both trials reached their configured ceilings.
+
+## EXP-02 — full-cohort GRU validation
+
+Both revised trials completed their two scheduled epochs. Each epoch recorded 2,026,232 training and 338,066 validation targets. The 32-unit trial had 6,433 trainable parameters and reached 7.306% macro nMAE. The 48-unit trial had 12,481 parameters and reached 7.249% at epoch 2. The selected checkpoint produced 9.731% macro nRMSE, 485.86 MW pooled MAE and 1,170.80 MW pooled RMSE. Validation inference took 17.84 seconds on the local CPU.
+
+Checkpoint hashes and epoch metadata were checked for both trials. The comparison recomputed metrics from persisted predictions with identical validation keys and actual demand. LightGBM's macro nMAE was 0.154 percentage points lower. The GRU had lower zone nMAE in seven zones, including a 6.80 percentage-point improvement in Albania. These are validation-selected configurations with a limited CPU budget. [Per-zone comparisons](results/comparisons/validation-91e87297dbd45391/zones.csv), [GRU learning curves](results/figures/gru-20261226T162136Z/validation_learning_curves.png)

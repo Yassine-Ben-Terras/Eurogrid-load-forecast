@@ -16,7 +16,7 @@
 
 **Revised data and feature gates verified.** Hourly version `hourly-5465f2bf8936d853` preserves the full candidate grid and has 2,668,649 valid targets. The revised feature version `features-76dae373d7e89d8b` retains all 2,026,232 training and 338,066 validation targets. Training-only EDA was rerun. All 16 tests passed, including direct replay of the rejected observations and the preserved 2024 blackout hour.
 
-**Phase 5 — GRU training on the revised cohort.** CPU run `gru-20261226T162136Z` completed its first full epoch and checkpoint with 7.885% macro nMAE on all 338,066 validation targets. Training continues under the declared two-trial budget. The encoder-only Transformer passed forward, backward and padding-isolation tests on real data and is next in the training order.
+**Phase 5 — GRU validation verified and Transformer training underway.** The 48-unit GRU checkpoint from `gru-20261226T162136Z` reached 7.249% macro nMAE. Both GRU trials used all 2,026,232 training and 338,066 validation targets in every completed epoch. The saved GRU and revised LightGBM predictions match on all validation keys, issue times and actual values. CPU run `transformer-20261226T205003Z` has started on the same cohort.
 
 | Environment item | Observed |
 | --- | --- |
@@ -38,6 +38,6 @@
 
 ### Next gate
 
-Finish GRU and Transformer training and verify their common-cohort validation comparisons. The 2026 test partition remains reserved for the frozen final protocol and late Italian source refresh.
+Finish Transformer training and verify the complete three-model validation comparison. The 2026 test partition remains reserved for the frozen final protocol and late Italian source refresh.
 
 See [roadmap](docs/ROADMAP.md), [decisions](DECISIONS.md), [limitations](LIMITATIONS.md) and [experiment log](EXPERIMENT_LOG.md).

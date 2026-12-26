@@ -1,0 +1,160 @@
+{
+  "commit": "9e0bb6e4fe4aa68de42ce0939abea62381116abb",
+  "configuration_sha256": "e595901f5ca49082633c99ae9cfb079c2fe9bd72ac5f6b2eb2a6da7efa814c5b",
+  "device": "cpu",
+  "experiment": "EXP-02",
+  "feature_id": "76dae373d7e89d8b8ce1c33ab2f0a76dc12fda1df2c0fa445e9ec600d4e7210a",
+  "model": "GRU",
+  "model_sha256": "6bc35377f5e967e1bfd904f6e0b5b13b26484a0c36061adc20bdb818c92c49b0",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "prediction_sha256": "9de09af67075b10ce83b972d274d2e5b61d3aef02187fe11fe69790a7c37d686",
+  "prepared_id": "5465f2bf8936d853576cc8161be4d2ef3f53f64618e777fc8397210c1b37c04a",
+  "run_id": "gru-20261226T162136Z",
+  "sample_counts": {
+    "train": 2026232,
+    "validation": 338066
+  },
+  "selected_epoch": 2,
+  "selected_trial": "hidden48",
+  "settings": {
+    "training": {
+      "batch_size": 512,
+      "cpu_threads": 2,
+      "device": "auto",
+      "gradient_clip": 1.0,
+      "patience": 2,
+      "seed": 42,
+      "weight_decay": 0.0001
+    },
+    "trials": [
+      {
+        "dropout": 0.1,
+        "hidden_size": 32,
+        "layers": 1,
+        "learning_rate": 0.001,
+        "max_epochs": 2,
+        "name": "hidden32"
+      },
+      {
+        "dropout": 0.1,
+        "hidden_size": 48,
+        "layers": 1,
+        "learning_rate": 0.0007,
+        "max_epochs": 2,
+        "name": "hidden48"
+      }
+    ]
+  },
+  "status": "complete",
+  "torch": "2.9.1+cpu",
+  "trainer_sha256": "0c692a6de7f8889475b33aa9deeb4fa0732336c24096191ec7ef54025cbcff68",
+  "trials": [
+    {
+      "best_epoch": 2,
+      "best_validation_macro_nmae_pct": 7.3061815017845655,
+      "checkpoint_sha256": "83f9f70e8bfa34203b05927dd8acc8cf042be34f3121367d516324c6e24c4c23",
+      "epochs": [
+        {
+          "epoch": 1,
+          "training_mae_scaled": 0.10200374703569497,
+          "training_rows": 2026232,
+          "training_seconds": 485.984664299991,
+          "validation_macro_nmae_pct": 7.885259695498325,
+          "validation_rows": 338066,
+          "validation_seconds": 22.56581780000124
+        },
+        {
+          "epoch": 2,
+          "training_mae_scaled": 0.07517232123882873,
+          "training_rows": 2026232,
+          "training_seconds": 661.4216283000424,
+          "validation_macro_nmae_pct": 7.3061815017845655,
+          "validation_rows": 338066,
+          "validation_seconds": 31.698700900014956
+        }
+      ],
+      "name": "hidden32",
+      "status": "complete",
+      "trainable_parameters": 6433
+    },
+    {
+      "best_epoch": 2,
+      "best_validation_macro_nmae_pct": 7.248883770779431,
+      "checkpoint_sha256": "6bc35377f5e967e1bfd904f6e0b5b13b26484a0c36061adc20bdb818c92c49b0",
+      "epochs": [
+        {
+          "epoch": 1,
+          "training_mae_scaled": 0.10130113841942975,
+          "training_rows": 2026232,
+          "training_seconds": 873.0372253999813,
+          "validation_macro_nmae_pct": 7.791948502993695,
+          "validation_rows": 338066,
+          "validation_seconds": 38.93643100000918
+        },
+        {
+          "epoch": 2,
+          "training_mae_scaled": 0.07648496353867679,
+          "training_rows": 2026232,
+          "training_seconds": 510.85758110001916,
+          "validation_macro_nmae_pct": 7.248883770779431,
+          "validation_rows": 338066,
+          "validation_seconds": 17.773644100001547
+        }
+      ],
+      "name": "hidden48",
+      "status": "complete",
+      "trainable_parameters": 12481
+    }
+  ],
+  "validation_inference_seconds": 17.83960719994502,
+  "validation_metrics": {
+    "macro_nmae_pct": 7.248883772729,
+    "macro_nrmse_pct": 9.730971209333129,
+    "observations": 338066,
+    "pooled_mae_mw": 485.86036761394905,
+    "pooled_rmse_mw": 1170.8033799930543,
+    "zones": 39
+  },
+  "zone_category_order": [
+    "AL",
+    "AT",
+    "BA",
+    "BE",
+    "BG",
+    "CH",
+    "CZ",
+    "DE-LU",
+    "DK1",
+    "DK2",
+    "EE",
+    "ES",
+    "FI",
+    "FR",
+    "GB",
+    "GR",
+    "HR",
+    "HU",
+    "IE-SEM",
+    "IT-CALA",
+    "IT-CNOR",
+    "IT-CSUD",
+    "IT-NORD",
+    "IT-SARD",
+    "IT-SICI",
+    "IT-SUD",
+    "LT",
+    "LV",
+    "NL",
+    "NO1",
+    "NO2",
+    "NO3",
+    "NO4",
+    "NO5",
+    "PL",
+    "PT",
+    "SE1",
+    "SE2",
+    "SE3",
+    "SE4"
+  ]
+}
