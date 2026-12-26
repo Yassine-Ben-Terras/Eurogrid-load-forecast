@@ -49,3 +49,26 @@ The first command is an authenticated smoke test. Each collector resumes from ha
 Raw response bodies are stored byte-for-byte under `data/raw`. JSON sidecars under `data/manifests/requests` record the public request parameters, retrieval time, units, coverage and SHA-256. The attempt ledger and acquisition coverage report also live under `data/manifests`. A verified ENTSO-E empty acknowledgement counts as a documented source response. Unresolved requests block gate review.
 
 The acquisition audit reports request and raw timestamp counts. The next phase will reconcile native intervals, hourly targets, exclusions and eligible supervised samples.
+
+## Prepare the hourly dataset and explore training data
+
+Run harmonization after the verified acquisition audit succeeds. Use the dataset path printed by the preparation command when invoking the training-only exploration script.
+
+~~~powershell
+& $python scripts/prepare_hourly.py
+$dataset = Get-ChildItem '.\data\processed' -Directory -Filter 'hourly-*' | Sort-Object LastWriteTimeUtc -Descending | Select-Object -First 1
+& $python scripts/explore_training.py $dataset.FullName
+~~~
+
+The prepared dataset stores one Parquet file per zone and target split. Each version has a manifest containing file hashes, source versions and quality accounting. The exploration script reads and verifies only training Parquet files and writes versioned tables and figures under `results/eda`.
+
+## Build development features and run the baseline
+
+~~~powershell
+& $python scripts/build_features.py $dataset.FullName
+& $python -m pytest -q
+$features = Get-ChildItem '.\data\processed' -Directory -Filter 'features-*' | Sort-Object LastWriteTimeUtc -Descending | Select-Object -First 1
+& $python scripts/train_lightgbm.py $features.FullName
+~~~
+
+See the [development forecast protocol](docs/FORECAST_PROTOCOL.md) for the availability assumptions and split rules. The baseline saves two full-data trials, the selected checkpoint, keyed validation predictions, metric tables and figures. The held-out 2026 partition stays sealed during development.

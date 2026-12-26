@@ -1,0 +1,12 @@
+# Hours after the load interval ends. Version assumptions before experiments.
+[availability]
+no_reported_revision_hours = 1
+italy_final_revision_hours = 1008
+unknown_revision_hours = 2880
+no_reported_revision_zones = ["DK1", "DK2", "EE", "ES", "NO1", "NO2", "NO3", "NO4", "NO5", "PL"]
+
+[history]
+context_hours = 48
+weekly_anchor_hours = 168
+offsets_from_cutoff = [0, 1, 2, 3, 6, 12, 23, 24, 47]
+rolling_hours = [24, 48]

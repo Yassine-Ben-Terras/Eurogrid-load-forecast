@@ -1,24 +1,32 @@
 # Data acquisition audit
 
-## Verified snapshot at 12:12 UTC, December 26, 2026
+## Verified acquisition at 13:02 UTC, December 26, 2026
 
-Counts below are from `scripts/audit_acquisition.py --verify-hashes --require-complete`. The local machine-readable manifest at `data/manifests/coverage.json` includes per-zone and per-split counts and exact unresolved request keys. Later audits update the manifest as retrieval continues.
+Counts below are from the successful `scripts/audit_acquisition.py --verify-hashes --require-complete` run. The local machine-readable manifest at `data/manifests/coverage.json` records coverage by zone and split and a version digest for each source.
 
 | Measure | ENTSO-E load | Open-Meteo ERA5 |
 | --- | ---: | ---: |
 | Candidate zones | 40 | 40 |
 | Planned requests | 1,429 | 1,273 |
-| Committed data responses | 441 | 643 |
-| Committed provider no-data responses | 12 | 0 |
-| Remaining requests without a committed disposition | 976 | 630 |
+| Committed data responses | 1,389 | 1,273 |
+| Committed provider no-data responses | 40 | 0 |
+| Remaining requests without a committed disposition | 0 | 0 |
 | Planned UTC zone-hours | 2,757,817 | 2,757,840 |
-| Raw XML points or returned weather timestamps | 923,455 | 1,406,640 |
+| Raw XML points or returned weather timestamps | 5,062,477 | 2,757,840 |
 
 The 23-hour difference between source plans is the hours on the weather calendar preceding Calabria's 23:00 UTC candidate start. Additional weather timestamps are source context and will be clipped at the zone boundary for joins.
 
-ENTSO-E has verified 15-, 30- and 60-minute load resolutions. The audit decoded 633,255 planned hourly slots with full numeric coverage, 36 with partial numeric coverage and zero with overlapping numeric blocks in the committed responses. An additional 17,805 hours had no numeric coverage, including the committed empty replies. There were 66 failed load attempts in the request ledger, with three attempted requests still lacking a committed disposition at the snapshot. A03 points are block starts. Decode continuation within each provider period, then preserve gaps between periods and at explicitly missing quantities. These are mechanical source counts. Cleaned hourly records and eligible supervised windows require a later audit.
+ENTSO-E has verified 15-, 30- and 60-minute load resolutions. The audit decoded 2,669,645 planned hourly slots with full numeric coverage, 75 with partial numeric coverage and zero with overlapping numeric blocks in the committed responses. An additional 88,097 hours had no numeric coverage, including the committed empty replies. The three coverage categories reconcile to 2,757,817 planned hours. All 189 failed load attempts are recorded, and each affected request subsequently obtained a committed disposition. The two October–December 2024 windows for Austria and Bosnia and Herzegovina succeeded on a two-worker retry. A03 points are block starts. Decode continuation within each provider period, then preserve gaps between periods and at explicitly missing quantities. These are mechanical source counts. Cleaned hourly records and eligible supervised windows require a later audit.
 
-The retrieved ERA5 responses contained all expected timestamps and no null values for the four configured variables in this snapshot. Unqueried windows are represented separately. The 2026 period is restricted to coverage, availability and schema checks before configuration freeze.
+| Split | Zones with complete numeric hours | Full numeric zone-hours | Planned zone-hours |
+| --- | ---: | ---: | ---: |
+| Training | 40 | 2,027,180 | 2,086,777 |
+| Validation | 39 | 338,066 | 350,400 |
+| Test | 38 | 304,399 | 320,640 |
+
+Great Britain and IE-SEM have no complete load hours in the test window. See the [source notes](docs/DATA_SOURCES.md) for their observed coverage ends. Zero ENTSO-E structural review items were flagged.
+
+The retrieved ERA5 responses contained all expected timestamps and no null values for the four configured variables. The 2026 period is restricted to coverage, availability and schema checks before configuration freeze.
 
 ## Gate review checklist
 
@@ -28,4 +36,23 @@ The retrieved ERA5 responses contained all expected timestamps and no null value
 - Record acquisition coverage separately from cleaning exclusions and sample eligibility. Preserve all eligible load even when weather feature availability is unresolved.
 - Confirm holdout access stays limited to deterministic schema and coverage checks.
 
-**Gate status** Incomplete while acquisition is in progress.
+**Gate status** Passed. Every planned request has a checksum-verified disposition and the audit found no unresolved native schema issue. These checks support the transition to hourly harmonization and cleaning.
+
+## Verified hourly preparation
+
+The [hourly dataset manifest](data/processed/hourly-f9e01de11dcc3a34/manifest.json) records 120 zone-and-split Parquet files. Independent Parquet metadata checks reconciled every file and quality category to 2,757,817 candidate hours.
+
+| Split | Candidate hours | Valid targets | Missing load | Incomplete | Nonpositive |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Training | 2,086,777 | 2,026,251 | 59,553 | 44 | 929 |
+| Validation | 350,400 | 338,066 | 12,331 | 3 | 0 |
+| Test | 320,640 | 304,397 | 16,213 | 28 | 2 |
+
+The 929 nonpositive training hours came from Bosnia and Herzegovina (927) and western Denmark (2). The source XML remains preserved. All 2,757,817 harmonized weather rows had values within the physical checks for the four configured variables. Weather completeness has no effect on these demand-target counts.
+
+## Training-only exploratory results
+
+- The median zone's normalized hourly profile ranged from 0.809 at 03:00 local to 1.119 at 18:00. Wednesday had the highest weekday profile at 1.050 and Sunday the lowest at 0.923. The peak-hour analysis used each zone's own training 99th percentile and placed the median zone's largest share at 17:00. [Training patterns](results/eda/hourly-f9e01de11dcc3a34/training_patterns.png)
+- Training median demand ranged from 612 MW in Albania to 55,424 MW in Germany/Luxembourg. The monthly profiles show different seasonal amplitudes and gaps, including changes around the Italian zone revision. The associated table records coverage for each month and year-over-year deviations, so incomplete months can be identified when interpreting apparent shifts. [Zone demand summaries](results/eda/hourly-f9e01de11dcc3a34/zone_demand.csv), [monthly profile](results/eda/hourly-f9e01de11dcc3a34/training_zone_months.png), [monthly coverage and statistics](results/eda/hourly-f9e01de11dcc3a34/zone_month_demand.csv)
+- The median zone's lag correlations were 0.965 at 1 hour, 0.896 at 24 hours and 0.893 at 168 hours. These are descriptive autocorrelations on paired valid hours from the same regime. Model features still require publication and revision checks. [Autocorrelation table](results/eda/hourly-f9e01de11dcc3a34/load_autocorrelation.csv)
+- The median zone's temperature correlation was −0.246 before adjustment and −0.200 after subtracting local hour and month group averages. Associations differed by zone. These correlations need a controlled experiment with weather available by forecast issuance to quantify predictive benefit. [Weather associations](results/eda/hourly-f9e01de11dcc3a34/training_weather_associations.png)

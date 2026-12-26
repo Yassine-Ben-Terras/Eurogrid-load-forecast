@@ -1,0 +1,24 @@
+# Development forecast protocol
+
+The forecast predicts interval-average MW for the hour starting at `t` and is issued at `t − 1h`. Load intervals are labeled by their start. A load interval `s` is eligible as an input only if `s + 1h + recorded delay ≤ t − 1h`. The extra hour after `s` accounts for the interval's duration.
+
+## Publication and available inputs
+
+| Zone group | Load delay after interval end | Basis |
+| --- | ---: | --- |
+| DK1, DK2, EE, ES, NO1–NO5 and PL | 1 hour | Published initial deadline and source notes reporting stable values after publication. |
+| Italian geographic zones | 42 days | Published D+40 finalization rule with a two-day buffer for local calendar timing. |
+| Remaining candidates | 120 days | Conservative analysis assumption for zones with revisions at settlement or an unknown completion schedule. |
+
+The 120-day delay is a declared assumption. The archive supplies document-level metadata rather than per-observation publication vintages. Report the limits of these retrospective comparisons and run a validation-only lag sensitivity if feasible. [ENTSO-E publication and revision notes](https://transparencyplatform.zendesk.com/hc/en-us/articles/16647979768084-Actual-Total-Load-Day-ahead-Per-Bidding-Zone-6-1-A-6-1-B)
+
+The three global model families share calendar inputs, the same cutoff per zone, a contiguous 48-hour context ending at that cutoff, and an optional load value 168 hours before it. LightGBM receives explicit lag values and trailing 24- and 48-hour statistics. The neural sequence models may consume the full 48-hour context with missingness masks. The same target-hour calendar and weekly anchor are available to each architecture. These settings are the initial compute-conscious protocol, to be evaluated using 2025.
+
+The observed ERA5 archive supports the descriptive analysis. The primary development feature set uses time-aligned load and known calendar inputs. The weather ablation requires a source that establishes that covariates reached users by issue time.
+
+## Split, scaling and eligible samples
+
+- Retain one row per zone-hour on the regular UTC timeline. Exclude invalid or absent targets from fitting and scoring. Preserve valid targets when historical inputs are missing, using missing load fields or masked sequence positions.
+- Normalize load and target by each zone's positive training-period median. Write those medians to the versioned feature manifest and invert the transform for evaluation in MW.
+- Development artifacts are built from train and validation files. Validation features can use earlier training observations if the zone and geography match and the declared delay permits them. Prevent context from crossing the Italian regime boundary.
+- Tune and early stop on 2025 only. Select using mean zone nMAE across the common eligible validation cohort. Save all forecast keys, settings and denominators. Use the holdout after configuration freeze and the planned late-Italy snapshot refresh.

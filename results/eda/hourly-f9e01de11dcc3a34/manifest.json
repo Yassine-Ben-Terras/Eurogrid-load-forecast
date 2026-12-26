@@ -1,0 +1,12 @@
+{
+  "dataset_id": "f9e01de11dcc3a344085d61f943a07bf2c5169c61300c049c9682c202829bb61",
+  "split": "train",
+  "zones": 40,
+  "valid_training_hours": 2026251,
+  "candidate_training_hours": 2086777,
+  "figures": [
+    "training_patterns.png",
+    "training_zone_months.png",
+    "training_weather_associations.png"
+  ]
+}

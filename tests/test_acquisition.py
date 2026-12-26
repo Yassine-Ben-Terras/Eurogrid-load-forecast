@@ -1,12 +1,15 @@
 """Acquisition invariants and optional replay of real downloaded responses."""
 from collections import defaultdict
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
+from decimal import Decimal
 import hashlib
 import sys
 import tempfile
 import tomllib
 import unittest
 from pathlib import Path
+from xml.etree import ElementTree
+from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
@@ -89,6 +92,44 @@ class AcquisitionTests(unittest.TestCase):
             + counts["load_hours_without_numeric_coverage"],
             744,
         )
+
+    def test_live_danish_load_across_both_clock_changes(self):
+        data = ROOT / self.config["acquisition"]["data_root"]
+        denmark = ZoneInfo("Europe/Copenhagen")
+        queries = [query for query in plan(self.config, "load") if query.zone == "DK2"]
+        transitions = ((datetime(2020, 3, 29, tzinfo=denmark), 23),
+                       (datetime(2020, 10, 25, tzinfo=denmark), 25))
+        for local_day, hours in transitions:
+            with self.subTest(day=local_day.date()):
+                start = local_day.astimezone(UTC)
+                stop = (local_day + timedelta(days=1)).astimezone(UTC)
+                query = next(query for query in queries if query.start <= start < query.stop)
+                item = snapshot(data, query, check_hash=True)
+                if item is None or item["status"] != "retrieved":
+                    self.skipTest("Collect the corresponding DK2 window to enable clock-change replay")
+                body = (data / item["raw_file"]).read_bytes()
+                self.assertEqual(native_coverage(body, start, stop)["load_hours_with_full_numeric_coverage"], hours)
+
+    def test_live_quarter_hour_load_uses_duration_weighted_mean(self):
+        from edf.prepare import hourly_load
+
+        query = next(query for query in plan(self.config, "load") if query.zone == "AT")
+        data = ROOT / self.config["acquisition"]["data_root"]
+        item = snapshot(data, query, check_hash=True)
+        if item is None or item["status"] != "retrieved":
+            self.skipTest("Collect the first Austria chunk to enable aggregation replay")
+        body = (data / item["raw_file"]).read_bytes()
+        document = ElementTree.fromstring(body)
+        series = document.find("{*}TimeSeries")
+        period = series.find("{*}Period")
+        self.assertEqual(period.findtext("{*}resolution"), "PT15M")
+        points = {int(point.findtext("{*}position")): Decimal(point.findtext("{*}quantity"))
+                  for point in period.findall("{*}Point")}
+        four_quarters = [points[max(position for position in points if position <= index)]
+                         for index in range(1, 5)]
+        hourly, _ = hourly_load(query, body)
+        self.assertAlmostEqual(hourly["demand_mw"].iat[0], float(sum(four_quarters) / 4), places=8)
+        self.assertEqual(hourly["load_covered_minutes"].iat[0], 60)
 
 
 if __name__ == "__main__":
