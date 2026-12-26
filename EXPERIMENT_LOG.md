@@ -2,7 +2,7 @@
 
 | ID | Scope | Status | Evidence |
 | --- | --- | --- | --- |
-| EXP-01 | LightGBM | Pending acquisition and feature gates | No model or metrics |
+| EXP-01 | LightGBM | Validation completed | [Run metadata](experiments/lightgbm-20261226T132353Z/run.json), [validation metrics](results/metrics/lightgbm-20261226T132353Z/validation_summary.json) |
 | EXP-02 | PyTorch GRU | Pending | No model or metrics |
 | EXP-03 | PyTorch encoder-only Transformer | Pending | No model or metrics |
 | EXP-04 | Weather ablation | Pending issuance provenance | No run |
@@ -12,3 +12,9 @@
 | EXP-08 | Secondary targets and prospective evaluation | Deferred until core deliverables | No run |
 
 Record run ID, experiment objective, configuration, code revision, data and cohort fingerprints, seed, run status, sample counts, compute, metrics and the interpretation for each executed trial.
+
+## EXP-01 — December 26, 2026
+
+Both trials fitted 2,026,251 training targets and used all 338,066 eligible 2025 targets at each validation iteration. The selected 63-leaf trial reached minimum macro nMAE of 7.070% at iteration 308 of 310. The 31-leaf trial reached 7.205% at iteration 230. Both hit their configured iteration ceilings. The trial fit times were 115.2 and 173.6 seconds, and selected-model validation inference took 12.8 seconds on two CPU threads. The validation trace and scaled forecast objective use the same zone-normalized criterion as the reported results after conversion back to MW.
+
+The serialized checkpoint reproduced the saved predictions. Independent evaluation verified all target keys, observed values and metrics. The run used the source-aware load and calendar feature cohort described in the [forecast protocol](docs/FORECAST_PROTOCOL.md). Peak memory was unmeasured. Only validation metrics are reported.

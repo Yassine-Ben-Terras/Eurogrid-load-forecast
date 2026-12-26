@@ -10,6 +10,8 @@
 
 **Phase 3 — development feature gate passed.** Dataset `features-c26802e079cbe79a` retains all 2,026,251 valid training targets and 338,066 valid validation targets. Eleven tests passed, including future-input isolation, validation context alignment, geography isolation and refusal to read the holdout for development. The [forecast protocol](docs/FORECAST_PROTOCOL.md) records the source-aware publication delays and missing-history treatment.
 
+**Phase 4 — LightGBM progress check completed.** Run `lightgbm-20261226T132353Z` trained two full-data trials and selected the 63-leaf configuration at iteration 308. Independent verification matched every saved 2025 prediction key and measured target and recomputed 7.070% macro nMAE, 9.645% macro nRMSE, 455.34 MW pooled MAE and 1,106.54 MW pooled RMSE. See the [January 5 progress check](reports/progress_2027-01-05.md).
+
 | Environment item | Observed |
 | --- | --- |
 | Host | Windows, Intel Core i5-6300U, four logical processors |
@@ -30,6 +32,6 @@
 
 ### Next gate
 
-Fit and tune the global LightGBM baseline on the verified development artifacts and export real validation results for the January 5 milestone. GRU, Transformer and final comparison follow the baseline gate.
+Train the PyTorch GRU and encoder-only Transformer on the same development cohort. The 2026 test partition remains reserved for the frozen final protocol and late Italian source refresh.
 
 See [roadmap](docs/ROADMAP.md), [decisions](DECISIONS.md), [limitations](LIMITATIONS.md) and [experiment log](EXPERIMENT_LOG.md).
