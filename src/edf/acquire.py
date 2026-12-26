@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
 from email.utils import parsedate_to_datetime
 import hashlib
+from http.client import HTTPException
 import json
 import math
 import os
@@ -43,7 +44,10 @@ ACCEPTED = {"retrieved", "no_data"}
 
 
 def utc(value):
-    return datetime.fromisoformat(value).astimezone(UTC) if value.endswith("Z") else None
+    if not value:
+        return None
+    timestamp = datetime.fromisoformat(value)
+    return timestamp.astimezone(UTC) if timestamp.tzinfo is not None else None
 
 
 def at_midnight(day):
@@ -108,8 +112,8 @@ def plan(config, source):
     settings = config["acquisition"]
     months = settings[f"{source}_chunk_months"]
     monthly_until = at_midnight(settings.get("load_monthly_until", study["start"]))
-    if not 1 <= months <= 3:
-        raise ValueError("Chunk length must be between one and three months")
+    if not 1 <= months <= 3 or monthly_until.day != 1:
+        raise ValueError("Use one to three months per chunk and a month-start cutoff")
     queries = []
     for zone in inventory(config):
         active = utc(zone["candidate_from_utc"]) if zone["candidate_from_utc"] else bounds[0]
@@ -227,8 +231,21 @@ def load_schema(body, query):
 
 def event(path, record):
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("a", encoding="utf-8") as file:
-        file.write(json.dumps(record, sort_keys=True) + "\n")
+    with path.open("a+b") as file:
+        if file.tell() > 0:
+            file.seek(-1, os.SEEK_END)
+            if file.read(1) != b"\n":
+                # A terminated worker may leave an incomplete final event.
+                file.seek(0)
+                file.truncate(file.read().rfind(b"\n") + 1)
+        file.write((json.dumps(record, sort_keys=True) + "\n").encode("utf-8"))
+
+
+def events(path):
+    if path.is_file():
+        for line in path.read_bytes().splitlines(keepends=True):
+            if line.endswith(b"\n"):
+                yield json.loads(line)
 
 
 @contextmanager
@@ -253,12 +270,10 @@ class RateBudget:
         self.requests = deque()
         self.lock = Lock()
         self.blocked_until = 0
-        if path.exists():
-            cutoff = time.time() - max(window for window, _ in self.limits)
-            for line in path.read_text(encoding="utf-8").splitlines():
-                row = json.loads(line)
-                if row["unix_time"] > cutoff:
-                    self.requests.append((row["unix_time"], row["cost"]))
+        cutoff = time.time() - max(window for window, _ in self.limits)
+        for row in events(path):
+            if row["unix_time"] > cutoff:
+                self.requests.append((row["unix_time"], row["cost"]))
 
     def consume(self, cost):
         while True:
@@ -339,12 +354,14 @@ def fetch(query, token, timeout, attempts, budget, event_path):
     for attempt in range(1, attempts + 1):
         budget.consume(query.cost)
         try:
-            with opener.open(req, timeout=timeout) as response:
-                code, body, retry_after = response.status, response.read(), None
-        except HTTPError as error:
-            with error:
-                code, body, retry_after = error.code, error.read(), error.headers.get("Retry-After")
-        except (URLError, OSError) as error:
+            try:
+                response = opener.open(req, timeout=timeout)
+            except HTTPError as error:
+                response = error
+            with response:
+                code, body = response.status, response.read()
+                retry_after = response.headers.get("Retry-After")
+        except (URLError, OSError, HTTPException) as error:
             code, body, retry_after = None, b"", None
             reason = getattr(error, "reason", error)
             observed = type(reason).__name__
@@ -455,10 +472,15 @@ def main():
     parser.add_argument("--config", type=Path, default=ROOT / "configs" / "data.toml")
     parser.add_argument("--data-root", type=Path)
     parser.add_argument("--limit", type=int, help="Smoke test only. Omit for the full inventory.")
+    parser.add_argument("--workers", type=int, help="Override concurrent load requests, from 1 to 16.")
     args = parser.parse_args()
     config = tomllib.loads(args.config.read_text(encoding="utf-8"))
     if args.limit is not None and args.limit < 1:
         parser.error("--limit must be positive")
+    if args.workers is not None:
+        if args.action != "collect" or args.source != "load" or not 1 <= args.workers <= 16:
+            parser.error("--workers requires 'collect load' and a value from 1 to 16")
+        config["acquisition"]["load_workers"] = args.workers
     if args.action == "plan":
         queries = plan(config, args.source)
         print(json.dumps({"source": args.source, "zones": len({q.zone for q in queries}),

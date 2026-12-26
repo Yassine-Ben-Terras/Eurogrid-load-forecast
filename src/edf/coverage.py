@@ -2,23 +2,19 @@
 import argparse
 from collections import Counter, defaultdict
 from datetime import UTC, datetime
+from hashlib import sha256
 import json
 from pathlib import Path
 import tomllib
 
-from .acquire import ROOT, UNITS, at_midnight, atomic_write, inventory, plan, snapshot
+from .acquire import ROOT, UNITS, at_midnight, atomic_write, events, inventory, plan, snapshot
 from .native import native_coverage
 
 
 def attempts_by_key(path):
     records = defaultdict(Counter)
-    if path.is_file():
-        # The collector may be appending the last record while a snapshot is taken.
-        lines = path.read_bytes().splitlines(keepends=True)
-        for line in lines:
-            if line.endswith(b"\n"):
-                row = json.loads(line)
-                records[row["key"]][row["status"]] += 1
+    for row in events(path):
+        records[row["key"]][row["status"]] += 1
     return records
 
 
@@ -30,9 +26,15 @@ def report(config, data_root, verify_hashes):
     rows = []
     unresolved = []
     structural_issues = []
+    manifest_versions = {}
     for source in ("weather", "load"):
         queries = plan(config, source)
         committed = {query.key: snapshot(data_root, query, check_hash=verify_hashes) for query in queries}
+        digest = sha256()
+        for key, item in sorted(committed.items()):
+            disposition = item["sha256"] if item is not None else "unresolved"
+            digest.update(f"{key}:{disposition}\n".encode("ascii"))
+        manifest_versions[source] = digest.hexdigest()
         attempts = attempts_by_key(data_root / "manifests" / f"{source}_attempts.jsonl")
         for query in queries:
             split = "test" if query.start >= test_start else "validation" if query.start >= validation_start else "train"
@@ -48,6 +50,7 @@ def report(config, data_root, verify_hashes):
             if item is None:
                 disposition = "failed_or_interrupted" if status_counts else "not_attempted"
                 cohort[disposition] += 1
+                cohort["unresolved_zone_hours"] += hours
                 unresolved.append({
                     **query.metadata, "key": query.key, "status": disposition,
                     "attempt_statuses": dict(status_counts),
@@ -87,6 +90,7 @@ def report(config, data_root, verify_hashes):
     return {
         "generated_utc": datetime.now(UTC).isoformat(), "candidate_zones": len(inventory(config)),
         "sha256_verified": verify_hashes,
+        "source_manifest_sha256": manifest_versions,
         "stage": "acquisition inventory only",
         "all_requests_have_disposition": not unresolved,
         "acquisition_gate_ready_for_review": not unresolved and not structural_issues
