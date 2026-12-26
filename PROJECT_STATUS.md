@@ -14,6 +14,8 @@
 
 **Source quality gate reopened.** A fresh ENTSO-E query reproduced load readings that conflict with the Bosnia and Herzegovina regulator's historical range. The original GRU run `gru-20261226T154957Z` stopped before completing an epoch. The original LightGBM run remains a preliminary benchmark on the first snapshot. Hourly preparation, features, and model fitting are being repeated on the revised cohort. The encoder-only Transformer passed forward, backward and padding-isolation tests on real development data.
 
+**Revised data and feature gates verified.** Hourly version `hourly-5465f2bf8936d853` preserves the full candidate grid and has 2,668,649 valid targets. The revised feature version `features-76dae373d7e89d8b` retains all 2,026,232 training and 338,066 validation targets. Training-only EDA was rerun. All 16 tests passed, including direct replay of the rejected observations and the preserved 2024 blackout hour. The LightGBM refit uses the original two-trial configuration.
+
 | Environment item | Observed |
 | --- | --- |
 | Host | Windows, Intel Core i5-6300U, four logical processors |
@@ -22,7 +24,7 @@
 | Graphics | Intel HD Graphics 520. CPU is the verified project setup path. |
 | Python | 3.12.14, bundled base runtime with repository-local `.venv` |
 | Experiment packages | PyTorch 2.9.1+cpu, LightGBM 4.6.0, Pandas 2.3.3, PyArrow 22.0.0. Imports succeeded and pip reported no broken requirements. |
-| Pipeline verification | Fifteen passing tests covering acquisition, preparation, point-in-time features, lazy full-cohort windows, neural gradients and Transformer padding isolation |
+| Pipeline verification | Sixteen passing tests covering acquisition, physical quality rules, point-in-time features, lazy full-cohort windows, neural gradients and Transformer padding isolation |
 
 ### Verified execution
 

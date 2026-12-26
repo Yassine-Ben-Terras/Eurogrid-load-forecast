@@ -54,6 +54,18 @@ The [hourly dataset manifest](data/processed/hourly-f9e01de11dcc3a34/manifest.js
 
 The 929 nonpositive training hours came from Bosnia and Herzegovina (927) and western Denmark (2). The source XML remains preserved. All 2,757,817 harmonized weather rows had values within the physical checks for the four configured variables. Weather completeness has no effect on these demand-target counts.
 
+## Source-quality-reviewed hourly snapshot
+
+The [revised dataset manifest](data/processed/hourly-5465f2bf8936d853/manifest.json) and both quarantine artifacts passed independent checksum and row-count verification. The scientific scope and candidate timeline remain 2,757,817 hours. Exactly two hourly Parquet files changed, both for Bosnia and Herzegovina. The validation files and all other zone files are byte-identical to their original versions.
+
+| Split | Candidate hours | Valid targets | Source-evidenced exclusions added |
+| --- | ---: | ---: | ---: |
+| Training | 2,086,777 | 2,026,232 | 19 |
+| Validation | 350,400 | 338,066 | 0 |
+| Test | 320,640 | 304,351 | 46 |
+
+The 2026 count reflects mechanical application of the rule established from training-period sources. Holdout target values remain reserved for the final evaluation. The supervised features and LightGBM replay are rebuilt from the revised version. The same model settings and validation selection criterion are used for that replay.
+
 ## Training-only exploratory results
 
 - The median zone's normalized hourly profile ranged from 0.809 at 03:00 local to 1.119 at 18:00. Wednesday had the highest weekday profile at 1.050 and Sunday the lowest at 0.923. The peak-hour analysis used each zone's own training 99th percentile and placed the median zone's largest share at 17:00. [Training patterns](results/eda/hourly-f9e01de11dcc3a34/training_patterns.png)
