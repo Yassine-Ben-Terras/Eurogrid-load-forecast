@@ -1,11 +1,13 @@
-"""Train a PyTorch GRU on the complete development cohorts."""
+"""Train a PyTorch forecasting model on the complete development cohorts."""
 import argparse
 from datetime import UTC, datetime
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import platform
 import subprocess
+from tempfile import NamedTemporaryFile
 from time import perf_counter
 import tomllib
 
@@ -21,16 +23,35 @@ from .acquire import ROOT, atomic_write
 from .evaluate import forecast_metrics
 from .gru import GRUForecast
 from .sequences import SequenceCohort
+from .transformer import TransformerForecast
+
+MODELS = {
+    "GRU": ("gru", "EXP-02"),
+    "Transformer": ("transformer", "EXP-03"),
+}
 
 
 def write_record(path, record):
     atomic_write(path, (json.dumps(record, indent=2, sort_keys=True) + "\n").encode())
 
 
-def build_model(cohort, trial):
-    return GRUForecast(
-        2 + cohort.calendar.shape[1], cohort.static.shape[1], len(cohort.zones),
-        trial["hidden_size"], trial["layers"], trial["dropout"],
+def write_checkpoint(path, state):
+    with NamedTemporaryFile(dir=path.parent, delete=False) as file:
+        temporary = Path(file.name)
+    try:
+        torch.save(state, temporary)
+        os.replace(temporary, path)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def build_model(cohort, trial, architecture):
+    dimensions = 2 + cohort.calendar.shape[1], cohort.static.shape[1], len(cohort.zones)
+    if architecture == "GRU":
+        return GRUForecast(*dimensions, trial["hidden_size"], trial["layers"], trial["dropout"])
+    return TransformerForecast(
+        *dimensions, cohort.context, trial["width"], trial["heads"], trial["layers"],
+        trial["feedforward_size"], trial["dropout"],
     )
 
 
@@ -46,7 +67,7 @@ def train_epoch(model, cohort, optimizer, device, training, seed, epoch):
         output = model(sequence, mask, static, zones)
         loss = criterion(output, labels)
         if not torch.isfinite(loss):
-            raise ValueError("GRU produced a non-finite training loss")
+            raise ValueError("Neural model produced a non-finite training loss")
         loss.backward()
         nn.utils.clip_grad_norm_(model.parameters(), training["gradient_clip"], error_if_nonfinite=True)
         optimizer.step()
@@ -68,7 +89,7 @@ def forecasts(model, cohort, device, size):
         history, mask, static, zones, _ = cohort.batch(positions, device)
         prediction = model(history, mask, static, zones).cpu().numpy()
         if prediction.shape != (len(positions),) or not np.isfinite(prediction).all():
-            raise ValueError("Invalid GRU validation output")
+            raise ValueError("Invalid neural validation output")
         output[cursor:cursor + len(positions)] = prediction
         cursor += len(positions)
     if cursor != len(output):
@@ -89,7 +110,7 @@ def validation_score(cohort, predicted):
 def fit_trial(cohort, trial, training, device, output, status_path, state):
     seed = training["seed"]
     torch.manual_seed(seed)
-    model = build_model(cohort, trial).to(device)
+    model = build_model(cohort, trial, state["model"]).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=trial["learning_rate"],
                                   weight_decay=training["weight_decay"])
     best_checkpoint = output / f"{trial['name']}-best.pt"
@@ -114,10 +135,10 @@ def fit_trial(cohort, trial, training, device, output, status_path, state):
         tracking["epochs"].append(row)
         checkpoint = {"model_state": model.state_dict(), "optimizer_state": optimizer.state_dict(),
                       "trial": trial, "epoch": epoch, "validation_macro_nmae_pct": score}
-        torch.save(checkpoint, last_checkpoint)
+        write_checkpoint(last_checkpoint, checkpoint)
         if score < best_score:
             best_score, best_epoch = score, epoch
-            torch.save(checkpoint, best_checkpoint)
+            write_checkpoint(best_checkpoint, checkpoint)
             tracking.update(best_epoch=best_epoch, best_validation_macro_nmae_pct=best_score)
         write_record(status_path, state)
         print(json.dumps({"trial": trial["name"], **row}), flush=True)
@@ -129,15 +150,17 @@ def fit_trial(cohort, trial, training, device, output, status_path, state):
     return best_checkpoint, best_score
 
 
-def train(features, config_path, root):
+def train(features, config_path, root, architecture):
+    model_slug, experiment_id = MODELS[architecture]
     config_bytes = config_path.read_bytes()
     config = tomllib.loads(config_bytes.decode())
     training = config["training"]
+    os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
     torch.set_num_threads(training["cpu_threads"])
     torch.use_deterministic_algorithms(True)
     device = torch.device(("cuda" if torch.cuda.is_available() else "cpu")
                           if training["device"] == "auto" else training["device"])
-    run_id = "gru-" + datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
+    run_id = model_slug + "-" + datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     experiment = root / "experiments" / run_id
     checkpoints = root / "checkpoints" / run_id
     experiment.mkdir(parents=True, exist_ok=False)
@@ -145,7 +168,7 @@ def train(features, config_path, root):
     status = experiment / "run.json"
     revision = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=False)
     state = {
-        "run_id": run_id, "experiment": "EXP-02", "model": "GRU", "status": "running",
+        "run_id": run_id, "experiment": experiment_id, "model": architecture, "status": "running",
         "commit": revision.stdout.strip() if revision.returncode == 0 else None,
         "configuration_sha256": sha256(config_bytes).hexdigest(),
         "trainer_sha256": sha256(Path(__file__).read_bytes()).hexdigest(),
@@ -175,7 +198,7 @@ def run_development(features, config, root, checkpoints, status, device, state):
         candidates.append((score, path, trial))
     best_score, checkpoint, selection = min(candidates, key=lambda candidate: candidate[0])
     selected = torch.load(checkpoint, map_location=device, weights_only=True)
-    model = build_model(cohort, selection).to(device)
+    model = build_model(cohort, selection, state["model"]).to(device)
     model.load_state_dict(selected["model_state"])
     started = perf_counter()
     scaled = forecasts(model, cohort, device, training["batch_size"])
@@ -183,12 +206,12 @@ def run_development(features, config, root, checkpoints, status, device, state):
     predictions = cohort.validation.copy()
     codes = cohort.zone_code[cohort.positions["validation"]]
     predictions["predicted_mw"] = scaled * cohort.scales[codes]
-    predictions["model"] = "GRU"
+    predictions["model"] = state["model"]
     predictions["run_id"] = state["run_id"]
     predictions["split"] = "validation"
     by_zone, summary = forecast_metrics(predictions)
     if not np.isclose(best_score, summary["macro_nmae_pct"], atol=1e-5):
-        raise ValueError("Reloaded GRU scores differ from the selected validation result")
+        raise ValueError("Reloaded neural scores differ from the selected validation result")
     prediction_path = root / "results" / "predictions" / (state["run_id"] + ".parquet")
     prediction_path.parent.mkdir(parents=True, exist_ok=True)
     predictions.to_parquet(prediction_path, index=False, compression="zstd")
@@ -204,7 +227,7 @@ def run_development(features, config, root, checkpoints, status, device, state):
         axis.plot([epoch["epoch"] for epoch in trial["epochs"]],
                   [epoch["validation_macro_nmae_pct"] for epoch in trial["epochs"]],
                   marker="o", label=trial["name"])
-    axis.set(title="GRU validation learning curves", xlabel="Epoch", ylabel="Macro nMAE (%)")
+    axis.set(title=f"{state['model']} validation learning curves", xlabel="Epoch", ylabel="Macro nMAE (%)")
     axis.legend(frameon=False)
     axis.grid(axis="y", alpha=.2)
     fig.savefig(figures / "validation_learning_curves.png", dpi=180)
@@ -219,10 +242,10 @@ def run_development(features, config, root, checkpoints, status, device, state):
     return state
 
 
-def main():
+def main(architecture):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("features", type=Path)
-    parser.add_argument("--config", type=Path, default=ROOT / "configs" / "gru.toml")
+    parser.add_argument("--config", type=Path, default=ROOT / "configs" / f"{MODELS[architecture][0]}.toml")
     parser.add_argument("--output-root", type=Path, default=ROOT)
     args = parser.parse_args()
-    train(args.features, args.config, args.output_root)
+    train(args.features, args.config, args.output_root, architecture)

@@ -1,0 +1,29 @@
+# Lightweight encoder-only models sized for the observed CPU budget.
+[training]
+batch_size = 384
+cpu_threads = 2
+seed = 42
+patience = 2
+weight_decay = 0.0001
+gradient_clip = 1.0
+device = "auto"
+
+[[trials]]
+name = "width24"
+width = 24
+heads = 4
+layers = 2
+feedforward_size = 48
+dropout = 0.1
+learning_rate = 0.00035
+max_epochs = 3
+
+[[trials]]
+name = "width32"
+width = 32
+heads = 4
+layers = 2
+feedforward_size = 64
+dropout = 0.1
+learning_rate = 0.00025
+max_epochs = 3

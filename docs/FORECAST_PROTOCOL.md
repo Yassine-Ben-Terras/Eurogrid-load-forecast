@@ -14,6 +14,8 @@ The 120-day delay is a declared assumption. The archive supplies document-level 
 
 The three global model families share calendar inputs, the same cutoff per zone, a contiguous 48-hour context ending at that cutoff, and an optional load value 168 hours before it. LightGBM receives explicit lag values and trailing 24- and 48-hour statistics. The neural sequence models may consume the full 48-hour context with missingness masks. The same target-hour calendar and weekly anchor are available to each architecture. These settings are the initial compute-conscious protocol, to be evaluated using 2025.
 
+The GRU encodes the history in temporal order. The Transformer uses two encoder layers and positional encodings, with a summary token for scalar regression. A padding mask prevents unavailable positions from affecting that token. Both models receive the zone embedding, known target calendar, and a mask for the weekly anchor. Training batches gather past rows on demand and retain the final partial batch.
+
 The observed ERA5 archive supports the descriptive analysis. The primary development feature set uses time-aligned load and known calendar inputs. The weather ablation requires a source that establishes that covariates reached users by issue time.
 
 ## Split, scaling and eligible samples

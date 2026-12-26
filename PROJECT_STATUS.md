@@ -12,6 +12,8 @@
 
 **Phase 4 — LightGBM progress check completed.** Run `lightgbm-20261226T132353Z` trained two full-data trials and selected the 63-leaf configuration at iteration 308. Independent verification matched every saved 2025 prediction key and measured target and recomputed 7.070% macro nMAE, 9.645% macro nRMSE, 455.34 MW pooled MAE and 1,106.54 MW pooled RMSE. See the [January 5 progress check](reports/progress_2027-01-05.md).
 
+**Phase 5 — neural model development in progress.** The GRU passed full-cohort lazy-window and gradient checks. CPU run `gru-20261226T154957Z` is training on all 2,026,251 eligible targets and evaluating each completed epoch on 338,066 validation targets. The encoder-only Transformer passed forward, backward and padding-isolation tests on real development data.
+
 | Environment item | Observed |
 | --- | --- |
 | Host | Windows, Intel Core i5-6300U, four logical processors |
@@ -20,7 +22,7 @@
 | Graphics | Intel HD Graphics 520. CPU is the verified project setup path. |
 | Python | 3.12.14, bundled base runtime with repository-local `.venv` |
 | Experiment packages | PyTorch 2.9.1+cpu, LightGBM 4.6.0, Pandas 2.3.3, PyArrow 22.0.0. Imports succeeded and pip reported no broken requirements. |
-| Pipeline verification | Eleven passing tests covering acquisition, hourly aggregation and point-in-time development features |
+| Pipeline verification | Fifteen passing tests covering acquisition, preparation, point-in-time features, lazy full-cohort windows, neural gradients and Transformer padding isolation |
 
 ### Verified execution
 

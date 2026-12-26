@@ -3,8 +3,8 @@
 | ID | Scope | Status | Evidence |
 | --- | --- | --- | --- |
 | EXP-01 | LightGBM | Validation completed | [Run metadata](experiments/lightgbm-20261226T132353Z/run.json), [validation metrics](results/metrics/lightgbm-20261226T132353Z/validation_summary.json) |
-| EXP-02 | PyTorch GRU | Pending | No model or metrics |
-| EXP-03 | PyTorch encoder-only Transformer | Pending | No model or metrics |
+| EXP-02 | PyTorch GRU | CPU training in progress | [Run metadata](experiments/gru-20261226T154957Z/run.json) |
+| EXP-03 | PyTorch encoder-only Transformer | Model and padding checks passed | Training pending |
 | EXP-04 | Weather ablation | Pending issuance provenance | No run |
 | EXP-05 | Local versus global | Pending core runs | No run |
 | EXP-06 | History-length sensitivity | Pending core runs and compute check | No run |

@@ -1,4 +1,4 @@
-"""Verify lazy windows and GRU input contracts using the real development cohort."""
+"""Verify lazy windows and neural input contracts using the real development cohort."""
 from pathlib import Path
 import sys
 import unittest
@@ -11,9 +11,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from edf.acquire import ROOT
 from edf.gru import GRUForecast
 from edf.sequences import SequenceCohort
+from edf.transformer import TransformerForecast
 
 
-class GRUDevelopmentTests(unittest.TestCase):
+class NeuralDevelopmentTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         features = sorted((ROOT / "data" / "processed").glob("features-*/manifest.json"))
@@ -56,6 +57,31 @@ class GRUDevelopmentTests(unittest.TestCase):
         for parameter in model.parameters():
             self.assertIsNotNone(parameter.grad)
             self.assertTrue(torch.isfinite(parameter.grad).all())
+
+    def test_transformer_ignores_ineligible_grid_tokens(self):
+        group = self.cohort
+        train = group.positions["train"]
+        padded = train[group.history_span[train] == 0][:4]
+        complete = train[group.history_span[train] == group.context][:4]
+        positions = np.concatenate([padded, complete])
+        history, mask, static, zones, labels = group.batch(positions, torch.device("cpu"))
+        self.assertFalse(mask[:4].any())
+        model = TransformerForecast(
+            history.shape[-1], static.shape[-1], len(group.zones),
+            group.context, 24, 4, 2, 48, .1,
+        )
+        model.eval()
+        changed = history.clone()
+        changed[:4] = history[4:]
+        with torch.no_grad():
+            prediction = model(history, mask, static, zones)
+            torch.testing.assert_close(model(changed, mask, static, zones), prediction)
+        model.train()
+        trained = model(history, mask, static, zones)
+        self.assertEqual(trained.shape, labels.shape)
+        self.assertTrue(torch.isfinite(trained).all())
+        torch.nn.functional.l1_loss(trained, labels).backward()
+        self.assertTrue(all(p.grad is not None and torch.isfinite(p.grad).all() for p in model.parameters()))
 
 
 if __name__ == "__main__":
