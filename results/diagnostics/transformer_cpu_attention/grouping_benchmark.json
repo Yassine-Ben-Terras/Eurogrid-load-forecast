@@ -1,0 +1,46 @@
+{
+  "batch_rows": 384,
+  "cpu_threads": 2,
+  "feature_id": "76dae373d7e89d8b8ce1c33ab2f0a76dc12fda1df2c0fa445e9ec600d4e7210a",
+  "measured_utc": "2026-12-26T21:03:38.731517+00:00",
+  "results": [
+    {
+      "attention_dropout": 0.1,
+      "kernels": [
+        "aten::scaled_dot_product_attention",
+        "aten::_scaled_dot_product_attention_math"
+      ],
+      "median_seconds": 1.6632093000225723,
+      "seconds": [
+        1.3836338999681175,
+        1.8546936000348069,
+        1.9907873999909498,
+        1.4717250000103377,
+        2.157371499983128,
+        1.3510087000322528
+      ],
+      "token_hours": 1
+    },
+    {
+      "attention_dropout": 0,
+      "kernels": [
+        "aten::scaled_dot_product_attention",
+        "aten::_scaled_dot_product_flash_attention_for_cpu",
+        "aten::_scaled_dot_product_flash_attention_for_cpu_backward"
+      ],
+      "median_seconds": 0.2821358500223141,
+      "seconds": [
+        0.7007662000251003,
+        0.24189580004895106,
+        0.2580960000050254,
+        0.36235780001152307,
+        0.2798540000221692,
+        0.28441770002245903
+      ],
+      "token_hours": 4
+    }
+  ],
+  "scope": "forward and backward only; no optimizer steps or validation predictions",
+  "split": "train",
+  "torch": "2.9.1+cpu"
+}

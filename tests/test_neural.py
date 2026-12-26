@@ -63,20 +63,27 @@ class NeuralDevelopmentTests(unittest.TestCase):
         group = self.cohort
         train = group.positions["train"]
         padded = train[group.history_span[train] == 0][:4]
+        partial = train[(group.history_span[train] > 0) & (group.history_span[train] < group.context)][:4]
         complete = train[group.history_span[train] == group.context][:4]
-        positions = np.concatenate([padded, complete])
+        positions = np.concatenate([padded, partial, complete])
+        self.assertEqual(len(positions), 12)
         history, mask, static, zones, labels = group.batch(positions, torch.device("cpu"))
         self.assertFalse(mask[:4].any())
         model = TransformerForecast(
             history.shape[-1], static.shape[-1], len(group.zones),
-            group.context, 24, 4, 2, 48, .1,
+            group.context, 24, 4, 2, 48, .1, token_hours=4, attention_dropout=0,
         )
         model.eval()
-        changed = history.clone()
-        changed[:4] = history[4:]
+        changed = torch.where(mask[..., None], history, history[-4:].repeat(3, 1, 1))
+        captured = []
+        hook = model.input_projection.register_forward_pre_hook(lambda _module, args: captured.append(args[0]))
         with torch.no_grad():
             prediction = model(history, mask, static, zones)
             torch.testing.assert_close(model(changed, mask, static, zones), prediction)
+        hook.remove()
+        hourly = captured[0].reshape(len(positions), group.context, history.shape[-1] + 1)
+        torch.testing.assert_close(hourly[..., :-1], torch.where(mask[..., None], history, 0))
+        torch.testing.assert_close(hourly[..., -1], mask.to(history.dtype))
         model.train()
         trained = model(history, mask, static, zones)
         self.assertEqual(trained.shape, labels.shape)

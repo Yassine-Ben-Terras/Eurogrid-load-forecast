@@ -1,0 +1,100 @@
+{
+  "commit": "54cd8ff3157dc3bf36a17b16665f7404437dbf52",
+  "configuration_sha256": "0321b90fe4f133c75f16165f9b2c904c267c78c4555859009e0a356773958f71",
+  "device": "cpu",
+  "experiment": "EXP-03",
+  "feature_id": "76dae373d7e89d8b8ce1c33ab2f0a76dc12fda1df2c0fa445e9ec600d4e7210a",
+  "model": "Transformer",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "prepared_id": "5465f2bf8936d853576cc8161be4d2ef3f53f64618e777fc8397210c1b37c04a",
+  "run_id": "transformer-20261226T205003Z",
+  "sample_counts": {
+    "train": 2026232,
+    "validation": 338066
+  },
+  "settings": {
+    "training": {
+      "batch_size": 384,
+      "cpu_threads": 2,
+      "device": "auto",
+      "gradient_clip": 1.0,
+      "patience": 2,
+      "seed": 42,
+      "weight_decay": 0.0001
+    },
+    "trials": [
+      {
+        "dropout": 0.1,
+        "feedforward_size": 48,
+        "heads": 4,
+        "layers": 2,
+        "learning_rate": 0.00035,
+        "max_epochs": 2,
+        "name": "width24",
+        "width": 24
+      },
+      {
+        "dropout": 0.1,
+        "feedforward_size": 64,
+        "heads": 4,
+        "layers": 2,
+        "learning_rate": 0.00025,
+        "max_epochs": 2,
+        "name": "width32",
+        "width": 32
+      }
+    ]
+  },
+  "status": "interrupted",
+  "torch": "2.9.1+cpu",
+  "trainer_sha256": "0c692a6de7f8889475b33aa9deeb4fa0732336c24096191ec7ef54025cbcff68",
+  "trials": [],
+  "zone_category_order": [
+    "AL",
+    "AT",
+    "BA",
+    "BE",
+    "BG",
+    "CH",
+    "CZ",
+    "DE-LU",
+    "DK1",
+    "DK2",
+    "EE",
+    "ES",
+    "FI",
+    "FR",
+    "GB",
+    "GR",
+    "HR",
+    "HU",
+    "IE-SEM",
+    "IT-CALA",
+    "IT-CNOR",
+    "IT-CSUD",
+    "IT-NORD",
+    "IT-SARD",
+    "IT-SICI",
+    "IT-SUD",
+    "LT",
+    "LV",
+    "NL",
+    "NO1",
+    "NO2",
+    "NO3",
+    "NO4",
+    "NO5",
+    "PL",
+    "PT",
+    "SE1",
+    "SE2",
+    "SE3",
+    "SE4"
+  ],
+  "interruption": {
+    "completed_epochs": 0,
+    "confirmed_training_targets_lower_bound": 192000,
+    "recorded_at_utc": "2026-12-26T21:01:49.6074713Z",
+    "reason": "CPU attention profiling identified a throughput bottleneck. The run stopped before completing an epoch or producing validation predictions."
+  }
+}

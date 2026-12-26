@@ -1,4 +1,4 @@
-# Two full epochs per trial for the revised CPU development study.
+# Full-cohort CPU trials with four hours represented in each attention token.
 [training]
 batch_size = 384
 cpu_threads = 2
@@ -15,6 +15,8 @@ heads = 4
 layers = 2
 feedforward_size = 48
 dropout = 0.1
+attention_dropout = 0.0
+token_hours = 4
 learning_rate = 0.00035
 max_epochs = 2
 
@@ -25,5 +27,7 @@ heads = 4
 layers = 2
 feedforward_size = 64
 dropout = 0.1
+attention_dropout = 0.0
+token_hours = 4
 learning_rate = 0.00025
 max_epochs = 2

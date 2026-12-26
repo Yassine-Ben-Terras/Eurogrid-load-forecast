@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-12-26T20:58:05.256731+00:00",
+  "feature_id": "76dae373d7e89d8b8ce1c33ab2f0a76dc12fda1df2c0fa445e9ec600d4e7210a",
+  "torch": "2.9.1+cpu",
+  "cpu_threads": 1,
+  "batch_rows": 384,
+  "mode": "real training inputs, forward and backward only, concurrent development process",
+  "results": [
+    {
+      "attention_dropout": 0.1,
+      "kernels": [
+        "aten::scaled_dot_product_attention",
+        "aten::_scaled_dot_product_attention_math"
+      ],
+      "seconds": [
+        1.6128207999863662,
+        1.435331699962262,
+        1.4244868999812752,
+        1.4669789000181481
+      ],
+      "median_seconds": 1.451155299990205
+    },
+    {
+      "attention_dropout": 0.0,
+      "kernels": [
+        "aten::scaled_dot_product_attention",
+        "aten::_scaled_dot_product_flash_attention_for_cpu",
+        "aten::_scaled_dot_product_flash_attention_for_cpu_backward"
+      ],
+      "seconds": [
+        1.365278200013563,
+        1.083493100013584,
+        0.9301762999966741,
+        1.2152409999980591
+      ],
+      "median_seconds": 1.1493670500058215
+    }
+  ]
+}

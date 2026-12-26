@@ -52,6 +52,7 @@ def build_model(cohort, trial, architecture):
     return TransformerForecast(
         *dimensions, cohort.context, trial["width"], trial["heads"], trial["layers"],
         trial["feedforward_size"], trial["dropout"],
+        token_hours=trial.get("token_hours", 1), attention_dropout=trial.get("attention_dropout"),
     )
 
 

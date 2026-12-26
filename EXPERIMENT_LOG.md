@@ -4,7 +4,7 @@
 | --- | --- | --- | --- |
 | EXP-01 | LightGBM | Revised-cohort validation completed | [Run metadata](experiments/lightgbm-20261226T161432Z/run.json), [validation metrics](results/metrics/lightgbm-20261226T161432Z/validation_summary.json) |
 | EXP-02 | PyTorch GRU | Revised-cohort validation completed | [Run metadata](experiments/gru-20261226T162136Z/run.json), [common-cohort comparison](results/comparisons/validation-91e87297dbd45391/models.csv), [interrupted original run](experiments/gru-20261226T154957Z/run.json) |
-| EXP-03 | PyTorch encoder-only Transformer | CPU trials in progress | [Run metadata](experiments/transformer-20261226T205003Z/run.json) |
+| EXP-03 | PyTorch encoder-only Transformer | Hourly-token run interrupted before validation. Four-hour token configuration prepared. | [Interrupted run](experiments/transformer-20261226T205003Z/run.json), [CPU kernel profile](results/diagnostics/transformer_cpu_attention/benchmark.json) |
 | EXP-04 | Weather ablation | Pending issuance provenance | No run |
 | EXP-05 | Local versus global | Pending core runs | No run |
 | EXP-06 | History-length sensitivity | Pending core runs and compute check | No run |
@@ -28,3 +28,7 @@ Run `lightgbm-20261226T161432Z` refitted the same configuration on the revised t
 Both revised trials completed their two scheduled epochs. Each epoch recorded 2,026,232 training and 338,066 validation targets. The 32-unit trial had 6,433 trainable parameters and reached 7.306% macro nMAE. The 48-unit trial had 12,481 parameters and reached 7.249% at epoch 2. The selected checkpoint produced 9.731% macro nRMSE, 485.86 MW pooled MAE and 1,170.80 MW pooled RMSE. Validation inference took 17.84 seconds on the local CPU.
 
 Checkpoint hashes and epoch metadata were checked for both trials. The comparison recomputed metrics from persisted predictions with identical validation keys and actual demand. LightGBM's macro nMAE was 0.154 percentage points lower. The GRU had lower zone nMAE in seven zones, including a 6.80 percentage-point improvement in Albania. These are validation-selected configurations with a limited CPU budget. [Per-zone comparisons](results/comparisons/validation-91e87297dbd45391/zones.csv), [GRU learning curves](results/figures/gru-20261226T162136Z/validation_learning_curves.png)
+
+## EXP-03 — Transformer CPU profiling
+
+The first Transformer run was interrupted after at least 192,000 training targets and before its first completed epoch. A two-thread replay of 384 actual DK2 training windows measured median forward and backward times of 1.663 seconds with one hour per token and attention dropout 0.1, and 0.282 seconds with four hours per token and attention dropout zero. The revised variant activated the CPU flash attention kernel. The profile measures both changes together and excludes optimization steps, validation and cohort traversal. [Benchmark measurements](results/diagnostics/transformer_cpu_attention/grouping_benchmark.json)
