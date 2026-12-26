@@ -1,0 +1,56 @@
+{
+  "checkpoint_load_excluded": true,
+  "cpu_threads": 2,
+  "experiment": "EXP-07",
+  "feature_id": "76dae373d7e89d8b8ce1c33ab2f0a76dc12fda1df2c0fa445e9ec600d4e7210a",
+  "fit_timer_scope": "LightGBM fit includes validation callbacks; neural training excludes validation",
+  "lightgbm_feature_matrix_preloaded": true,
+  "measured_utc": "2026-12-26T22:36:48.984351+00:00",
+  "neural_batch_construction_included": true,
+  "observations": 338066,
+  "peak_memory_measured": false,
+  "platform": "Windows-11-10.0.26200-SP0",
+  "repeats": 3,
+  "results": [
+    {
+      "inference_seconds": [
+        9.875426699989475,
+        8.465000300027896,
+        11.98461079999106
+      ],
+      "median_inference_seconds": 9.875426699989475,
+      "model": "LightGBM",
+      "observations_per_second": 34233.05243107726,
+      "run_id": "lightgbm-20261226T161432Z",
+      "search_fit_seconds": 325.7233879000414,
+      "selected_trial_fit_seconds": 158.38232259999495
+    },
+    {
+      "inference_seconds": [
+        23.24329780001426,
+        24.037199400016107,
+        27.15984259999823
+      ],
+      "median_inference_seconds": 24.037199400016107,
+      "model": "GRU",
+      "observations_per_second": 14064.28404466177,
+      "run_id": "gru-20261226T162136Z",
+      "search_fit_seconds": 2531.3010991000338,
+      "selected_trial_fit_seconds": 1383.8948065000004
+    },
+    {
+      "inference_seconds": [
+        19.89099010004429,
+        19.568057199998293,
+        20.396407600026578
+      ],
+      "median_inference_seconds": 19.89099010004429,
+      "model": "Transformer",
+      "observations_per_second": 16995.936265598324,
+      "run_id": "transformer-20261226T210436Z",
+      "search_fit_seconds": 4584.51755030005,
+      "selected_trial_fit_seconds": 2237.218476000009
+    }
+  ],
+  "split": "validation"
+}

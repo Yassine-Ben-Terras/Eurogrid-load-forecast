@@ -83,3 +83,15 @@ See the [development forecast protocol](docs/FORECAST_PROTOCOL.md) for the avail
 The GRU and encoder-only Transformer use lazy sequence batches and the same eligible targets and validation criterion as LightGBM. Their two initial candidates per model use widths sized for the observed CPU budget. Every completed epoch covers the full eligible training cohort and records train and validation counts, loss, timing and checkpoint metadata.
 
 Use `scripts/verify_neural_validation.py` with the feature path and a completed neural run ID to verify trial coverage, checkpoint hashes and replayed validation predictions. Use `scripts/compare_validation.py` with the completed run IDs to check alignment and compare architectures. `scripts/diagnose_validation.py` accepts one completed run ID and reports validation errors by operating condition.
+
+## Run validation controls
+
+~~~powershell
+$globalRun = 'lightgbm-20261226T161432Z'
+$gruRun = 'gru-20261226T162136Z'
+$transformerRun = 'transformer-20261226T210436Z'
+& $python scripts/compare_local_lightgbm.py $features.FullName $globalRun
+& $python scripts/benchmark_validation.py $features.FullName $globalRun $gruRun $transformerRun
+~~~
+
+These IDs identify the runs reported here. Use the IDs printed by your training commands for a new reproduction. Run the timing command with other model jobs stopped. Both controls verify the 2025 cohort before producing their outputs.

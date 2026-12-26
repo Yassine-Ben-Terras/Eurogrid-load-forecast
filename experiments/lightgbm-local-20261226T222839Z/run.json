@@ -1,0 +1,454 @@
+{
+  "boosting_rounds_requested": 310,
+  "commit": "99db4161717b5a12cfc63843b01f9b4186743475",
+  "experiment": "EXP-05",
+  "feature_id": "76dae373d7e89d8b8ce1c33ab2f0a76dc12fda1df2c0fa445e9ec600d4e7210a",
+  "fit_scope": "one model per training zone",
+  "global_run_id": "lightgbm-20261226T161432Z",
+  "lightgbm": "4.6.0",
+  "model": "LightGBM",
+  "prediction_sha256": "1e14ed73074fd5180dada693792ffaa8649ab91b3a59ef7f762281d4c3fe806c",
+  "run_id": "lightgbm-local-20261226T222839Z",
+  "sample_counts": {
+    "train": 2026232,
+    "validation": 338066
+  },
+  "script_sha256": "f76af488e4c0e7e1ad1d72613d8eef2109fcc2161f61e65e823d32c6d8413f61",
+  "settings": {
+    "bagging_fraction": 1.0,
+    "bagging_freq": 0,
+    "bin_construct_sample_cnt": 200000,
+    "boosting_type": "gbdt",
+    "deterministic": true,
+    "device_type": "cpu",
+    "feature_fraction": 1.0,
+    "force_col_wise": true,
+    "lambda_l1": 0.05,
+    "lambda_l2": 2.0,
+    "learning_rate": 0.05,
+    "max_bin": 63,
+    "max_depth": 9,
+    "metric": "None",
+    "min_data_in_leaf": 192,
+    "num_leaves": 63,
+    "num_threads": 2,
+    "objective": "regression_l1",
+    "seed": 42,
+    "verbosity": -1
+  },
+  "status": "complete",
+  "total_fit_seconds": 260.1795827000169,
+  "validation_inference_seconds": 13.259832099836785,
+  "validation_metrics": {
+    "macro_nmae_pct": 6.925478201123985,
+    "macro_nrmse_pct": 9.578699841205118,
+    "observations": 338066,
+    "pooled_mae_mw": 434.2481326910258,
+    "pooled_rmse_mw": 1099.991148909551,
+    "zones": 39
+  },
+  "zone_category_order": [
+    "AL",
+    "AT",
+    "BA",
+    "BE",
+    "BG",
+    "CH",
+    "CZ",
+    "DE-LU",
+    "DK1",
+    "DK2",
+    "EE",
+    "ES",
+    "FI",
+    "FR",
+    "GB",
+    "GR",
+    "HR",
+    "HU",
+    "IE-SEM",
+    "IT-CALA",
+    "IT-CNOR",
+    "IT-CSUD",
+    "IT-NORD",
+    "IT-SARD",
+    "IT-SICI",
+    "IT-SUD",
+    "LT",
+    "LV",
+    "NL",
+    "NO1",
+    "NO2",
+    "NO3",
+    "NO4",
+    "NO5",
+    "PL",
+    "PT",
+    "SE1",
+    "SE2",
+    "SE3",
+    "SE4"
+  ],
+  "zones": [
+    {
+      "checkpoint_sha256": "d2bb6527dd63e4e6746b9787ebc247d138148f9e4c6296f75ab5a06ecbc1cfdf",
+      "fit_seconds": 4.0047825000365265,
+      "rounds_fitted": 310,
+      "training_rows": 27479,
+      "validation_inference_seconds": 0.3735039999592118,
+      "validation_rows": 8328,
+      "zone": "AL"
+    },
+    {
+      "checkpoint_sha256": "a304d34a0ddb386c010c1395c13864d671fc95e68acb1dc8b20066ba5ad39442",
+      "fit_seconds": 6.91188470000634,
+      "rounds_fitted": 310,
+      "training_rows": 52608,
+      "validation_inference_seconds": 0.2652873999904841,
+      "validation_rows": 8760,
+      "zone": "AT"
+    },
+    {
+      "checkpoint_sha256": "b7cc6120028a64624d6e8f68cb96cfb0b7538d66b8ee7a16e397dd93c15a7194",
+      "fit_seconds": 5.355675700004213,
+      "rounds_fitted": 310,
+      "training_rows": 51507,
+      "validation_inference_seconds": 0.29060339997522533,
+      "validation_rows": 8760,
+      "zone": "BA"
+    },
+    {
+      "checkpoint_sha256": "3252b6467b1e6cd322529870eabd0a991397d2129a66e31d0bf86aaafb99e9d7",
+      "fit_seconds": 4.648981499951333,
+      "rounds_fitted": 310,
+      "training_rows": 52608,
+      "validation_inference_seconds": 0.26735820004250854,
+      "validation_rows": 8760,
+      "zone": "BE"
+    },
+    {
+      "checkpoint_sha256": "5afb44b55b27b5d3581f85e5d20c5687c08ed89daace268275bb5484119c4480",
+      "fit_seconds": 6.101998600002844,
+      "rounds_fitted": 310,
+      "training_rows": 52608,
+      "validation_inference_seconds": 0.2433477999875322,
+      "validation_rows": 8760,
+      "zone": "BG"
+    },
+    {
+      "checkpoint_sha256": "a557621ab7fdc5fd1dc5afa9d2d43f6aae233ff4b3ccb23f8a7828b3c403d0d0",
+      "fit_seconds": 8.946024900011253,
+      "rounds_fitted": 310,
+      "training_rows": 52608,
+      "validation_inference_seconds": 0.5597085999906994,
+      "validation_rows": 8760,
+      "zone": "CH"
+    },
+    {
+      "checkpoint_sha256": "0be941a5f9da5ca38e0a818178dca7470e0b916e9ecf9a267f1b43bcda8e50d4",
+      "fit_seconds": 7.393634899985045,
+      "rounds_fitted": 310,
+      "training_rows": 52604,
+      "validation_inference_seconds": 0.37628759996732697,
+      "validation_rows": 8760,
+      "zone": "CZ"
+    },
+    {
+      "checkpoint_sha256": "581fb720a365dfcf004176167e7770dc5622351803c85f48785646564bd6dd89",
+      "fit_seconds": 7.347864700015634,
+      "rounds_fitted": 310,
+      "training_rows": 52608,
+      "validation_inference_seconds": 0.5069931999896653,
+      "validation_rows": 8760,
+      "zone": "DE-LU"
+    },
+    {
+      "checkpoint_sha256": "59c209b2ab5dc4137ef86d09ecde2a25e40342c78c758ef98191a39b641ea768",
+      "fit_seconds": 6.929838399984874,
+      "rounds_fitted": 310,
+      "training_rows": 52606,
+      "validation_inference_seconds": 0.3921188999665901,
+      "validation_rows": 8749,
+      "zone": "DK1"
+    },
+    {
+      "checkpoint_sha256": "8f3b398e2415e3fac17c3f6ebb2a7041fb54759740f2d422017895ff2ca9b07b",
+      "fit_seconds": 6.9337437999784015,
+      "rounds_fitted": 310,
+      "training_rows": 52608,
+      "validation_inference_seconds": 0.39272609999170527,
+      "validation_rows": 8749,
+      "zone": "DK2"
+    },
+    {
+      "checkpoint_sha256": "1cfea7fc3ea3369e7afef7c5e3baa353c9244ebd3b3ba34fbac396175d9bddab",
+      "fit_seconds": 8.743804099969566,
+      "rounds_fitted": 310,
+      "training_rows": 52608,
+      "validation_inference_seconds": 0.4173892000108026,
+      "validation_rows": 8753,
+      "zone": "EE"
+    },
+    {
+      "checkpoint_sha256": "074d1fab39c513d352386e0eacd606f52367e78d943e3e577d6074a4ff4996b7",
+      "fit_seconds": 7.565699999977369,
+      "rounds_fitted": 310,
+      "training_rows": 52606,
+      "validation_inference_seconds": 0.4879553999635391,
+      "validation_rows": 8724,
+      "zone": "ES"
+    },
+    {
+      "checkpoint_sha256": "de5d6a95d46d0e430605fbc0fce7b6f82c3a283e1267cc785af8f4eae87b7ad6",
+      "fit_seconds": 6.663966400024947,
+      "rounds_fitted": 310,
+      "training_rows": 52608,
+      "validation_inference_seconds": 0.4083179000299424,
+      "validation_rows": 8760,
+      "zone": "FI"
+    },
+    {
+      "checkpoint_sha256": "0eab72e49493fed398409440a199c3fbee6a2855d1928df543c662c516f3f33a",
+      "fit_seconds": 6.360169199993834,
+      "rounds_fitted": 310,
+      "training_rows": 52563,
+      "validation_inference_seconds": 0.40298600000096485,
+      "validation_rows": 8755,
+      "zone": "FR"
+    },
+    {
+      "checkpoint_sha256": "6b40668e07759513de5d24952b02c295d9c31aea47db5948204f6a180063a807",
+      "fit_seconds": 2.9798806000035256,
+      "rounds_fitted": 310,
+      "training_rows": 21444,
+      "validation_inference_seconds": 0.0,
+      "validation_rows": 0,
+      "zone": "GB"
+    },
+    {
+      "checkpoint_sha256": "1ba4cea7ff2969f33cf5b6d2066184eb96b3187be824c7117509b9ea4df7d27c",
+      "fit_seconds": 6.10007589997258,
+      "rounds_fitted": 310,
+      "training_rows": 52607,
+      "validation_inference_seconds": 0.38262490002671257,
+      "validation_rows": 8760,
+      "zone": "GR"
+    },
+    {
+      "checkpoint_sha256": "42c229028a2fed4e3c8bfc13d2706496bc6b551a9bc656449b593234b0c7e81d",
+      "fit_seconds": 6.321503899991512,
+      "rounds_fitted": 310,
+      "training_rows": 52608,
+      "validation_inference_seconds": 0.40581069997278973,
+      "validation_rows": 8760,
+      "zone": "HR"
+    },
+    {
+      "checkpoint_sha256": "4fea3fb58b06c2be8a6a57439dfa782cdfffa626a44146641bebe3911dcdccaf",
+      "fit_seconds": 7.277089900046121,
+      "rounds_fitted": 310,
+      "training_rows": 52608,
+      "validation_inference_seconds": 0.3126588999875821,
+      "validation_rows": 8760,
+      "zone": "HU"
+    },
+    {
+      "checkpoint_sha256": "27b49e805484924e4086312d4adf9031c9facd8512727114363166b26a9d5438",
+      "fit_seconds": 6.337281900050584,
+      "rounds_fitted": 310,
+      "training_rows": 49511,
+      "validation_inference_seconds": 0.27177580003626645,
+      "validation_rows": 5688,
+      "zone": "IE-SEM"
+    },
+    {
+      "checkpoint_sha256": "3a07b89fef43cffcbd92582018eff965dedb4b8dad42901c6203d93719068ef2",
+      "fit_seconds": 4.946190599992406,
+      "rounds_fitted": 310,
+      "training_rows": 35065,
+      "validation_inference_seconds": 0.36790369998198,
+      "validation_rows": 8760,
+      "zone": "IT-CALA"
+    },
+    {
+      "checkpoint_sha256": "580278aae1362e65a31ec2fc57730cb48ffca177f495a7d6edede67696e43ba4",
+      "fit_seconds": 6.398069999995641,
+      "rounds_fitted": 310,
+      "training_rows": 52608,
+      "validation_inference_seconds": 0.38054330000886694,
+      "validation_rows": 8760,
+      "zone": "IT-CNOR"
+    },
+    {
+      "checkpoint_sha256": "13c895fe0f62372c9c70525d37f87977ed7b806ca896460b776b7bd7fc9c01c9",
+      "fit_seconds": 6.693724199954886,
+      "rounds_fitted": 310,
+      "training_rows": 52608,
+      "validation_inference_seconds": 0.41623640002217144,
+      "validation_rows": 8760,
+      "zone": "IT-CSUD"
+    },
+    {
+      "checkpoint_sha256": "635037fd0272b3471868725ad07f899d09dacc83d99dd44345082bda269a3184",
+      "fit_seconds": 6.503746200003661,
+      "rounds_fitted": 310,
+      "training_rows": 52608,
+      "validation_inference_seconds": 0.3790022999746725,
+      "validation_rows": 8760,
+      "zone": "IT-NORD"
+    },
+    {
+      "checkpoint_sha256": "3a09bfd071dddb808fbb4ffd3e9777db7264197303d581676f9f725e64580ac1",
+      "fit_seconds": 6.424980300012976,
+      "rounds_fitted": 310,
+      "training_rows": 52608,
+      "validation_inference_seconds": 0.3826417999807745,
+      "validation_rows": 8760,
+      "zone": "IT-SARD"
+    },
+    {
+      "checkpoint_sha256": "ff9e42d5935b9fc682c574a649ac08ac95f48e0bf98c137ed84397e2f63863cc",
+      "fit_seconds": 6.463603599986527,
+      "rounds_fitted": 310,
+      "training_rows": 52608,
+      "validation_inference_seconds": 0.4244751000078395,
+      "validation_rows": 8760,
+      "zone": "IT-SICI"
+    },
+    {
+      "checkpoint_sha256": "b6305d51e89f8b098b40566e9298ee8a44abeca223b54c18041f5dc5300ae2bd",
+      "fit_seconds": 6.630551200010814,
+      "rounds_fitted": 310,
+      "training_rows": 52608,
+      "validation_inference_seconds": 0.3735324000008404,
+      "validation_rows": 8760,
+      "zone": "IT-SUD"
+    },
+    {
+      "checkpoint_sha256": "ab3b185333ad0af596c2a31fcdaab4b7509ea2e45d3f83b08732d61149c145b0",
+      "fit_seconds": 6.676211800018791,
+      "rounds_fitted": 310,
+      "training_rows": 52608,
+      "validation_inference_seconds": 0.29886449995683506,
+      "validation_rows": 8760,
+      "zone": "LT"
+    },
+    {
+      "checkpoint_sha256": "4ba96aa9127ea9681cde52baa20f12b8baa4f887e536b89649d8fe5c143b5a02",
+      "fit_seconds": 7.000306900008582,
+      "rounds_fitted": 310,
+      "training_rows": 52608,
+      "validation_inference_seconds": 0.3825857999618165,
+      "validation_rows": 8760,
+      "zone": "LV"
+    },
+    {
+      "checkpoint_sha256": "9d65c52611460e26e9bfe1affa27465a86b71a05251f1ac4f2842445edcea0e6",
+      "fit_seconds": 12.15843060001498,
+      "rounds_fitted": 310,
+      "training_rows": 52608,
+      "validation_inference_seconds": 0.4410465999972075,
+      "validation_rows": 8760,
+      "zone": "NL"
+    },
+    {
+      "checkpoint_sha256": "37da7b78a4ebd2f42f6d258f75a9f8e1dc636e4ab702ea1191db77668f94dfd4",
+      "fit_seconds": 18.564986300014425,
+      "rounds_fitted": 310,
+      "training_rows": 52608,
+      "validation_inference_seconds": 0.34425379999447614,
+      "validation_rows": 8760,
+      "zone": "NO1"
+    },
+    {
+      "checkpoint_sha256": "2e0433c1f44ccc31b3f82cb8cc2cd7f1b9f713243e19efe70e2e1acdd283bf20",
+      "fit_seconds": 6.649145999981556,
+      "rounds_fitted": 310,
+      "training_rows": 52608,
+      "validation_inference_seconds": 0.23076160001801327,
+      "validation_rows": 8760,
+      "zone": "NO2"
+    },
+    {
+      "checkpoint_sha256": "5f8fc7b4c45bc046e8d0be55a12730614438b8219332a566cfb8d2f600692869",
+      "fit_seconds": 5.073173999961,
+      "rounds_fitted": 310,
+      "training_rows": 52608,
+      "validation_inference_seconds": 0.2310183999943547,
+      "validation_rows": 8760,
+      "zone": "NO3"
+    },
+    {
+      "checkpoint_sha256": "688c1cd22f9a630b960278f41cfa88844ad79f49b60a4bc470fca730780e69f4",
+      "fit_seconds": 3.380988000018988,
+      "rounds_fitted": 310,
+      "training_rows": 52608,
+      "validation_inference_seconds": 0.20323759998427704,
+      "validation_rows": 8760,
+      "zone": "NO4"
+    },
+    {
+      "checkpoint_sha256": "7aba8855b750d2c62fe3c07f5032fe04e4d890f2ceae23d4b367f0fd64302bd2",
+      "fit_seconds": 4.980926699994598,
+      "rounds_fitted": 310,
+      "training_rows": 52608,
+      "validation_inference_seconds": 0.19456709997029975,
+      "validation_rows": 8760,
+      "zone": "NO5"
+    },
+    {
+      "checkpoint_sha256": "a09d5b5aa07f5f5af7cd561e114f70cac9f97d626b208203ad21079ef6e7e8aa",
+      "fit_seconds": 4.247337200038601,
+      "rounds_fitted": 310,
+      "training_rows": 52608,
+      "validation_inference_seconds": 0.2181855000089854,
+      "validation_rows": 8760,
+      "zone": "PL"
+    },
+    {
+      "checkpoint_sha256": "6d5bde3cab172236594c65e62c92aeefaf9cd35f7cc84185351f6e7d11a53a27",
+      "fit_seconds": 4.100251900032163,
+      "rounds_fitted": 310,
+      "training_rows": 52608,
+      "validation_inference_seconds": 0.22269269998650998,
+      "validation_rows": 8760,
+      "zone": "PT"
+    },
+    {
+      "checkpoint_sha256": "badb6a39aadbd611000fabf2da0bb9fcece7ae503d8219100cbd6e1b86f2d052",
+      "fit_seconds": 5.399077199981548,
+      "rounds_fitted": 310,
+      "training_rows": 52608,
+      "validation_inference_seconds": 0.2676622000290081,
+      "validation_rows": 8760,
+      "zone": "SE1"
+    },
+    {
+      "checkpoint_sha256": "eb6064f3945042311a20a1c5f33d1b41f92986d44d660bfab118cf4fe4fdc081",
+      "fit_seconds": 4.138615700008813,
+      "rounds_fitted": 310,
+      "training_rows": 52608,
+      "validation_inference_seconds": 0.22902420000173151,
+      "validation_rows": 8760,
+      "zone": "SE2"
+    },
+    {
+      "checkpoint_sha256": "1daa079e120e0e0913ed34a220c64a89858dbcb89547ac03354b0c62827b3507",
+      "fit_seconds": 5.256041799962986,
+      "rounds_fitted": 310,
+      "training_rows": 52608,
+      "validation_inference_seconds": 0.21221960004186258,
+      "validation_rows": 8760,
+      "zone": "SE3"
+    },
+    {
+      "checkpoint_sha256": "2d5563d513a9c6391101a37b28dc67e978298eb4c08fb14067b08e7773c4077c",
+      "fit_seconds": 5.569320900016464,
+      "rounds_fitted": 310,
+      "training_rows": 52608,
+      "validation_inference_seconds": 0.3019235000247136,
+      "validation_rows": 8760,
+      "zone": "SE4"
+    }
+  ]
+}

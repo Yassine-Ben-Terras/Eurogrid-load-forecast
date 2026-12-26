@@ -38,6 +38,8 @@
 
 ### Next gate
 
-Run the local versus global LightGBM comparison and measure inference cost on the common validation cohort. The 2026 test partition remains reserved for the frozen final protocol and late Italian source refresh.
+**Phase 6 — priority controls verified.** The local LightGBM fits reached 6.925% macro nMAE on the same validation cohort, with lower nMAE in 25 of 39 zones. The three primary models each reproduced their validation forecasts across three controlled CPU timing repeats. Archive release provenance prevented a strict weather ablation. History-length sensitivity was deferred to prioritize the holdout workflow. [Local and global results](results/comparisons/lightgbm-local-20261226T222839Z/models.csv), [CPU timings](results/diagnostics/validation-efficiency-0c2d69f4267463e8/models.csv)
+
+Freeze the validation-selected models and evaluation rules. Final evaluation requires a later Italian source refresh after the last November D+40 window. No 2026 scores have been calculated.
 
 See [roadmap](docs/ROADMAP.md), [decisions](DECISIONS.md), [limitations](LIMITATIONS.md) and [experiment log](EXPERIMENT_LOG.md).
