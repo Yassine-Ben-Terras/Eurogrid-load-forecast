@@ -16,6 +16,12 @@ The three global model families share calendar inputs, the same cutoff per zone,
 
 The GRU encodes the history in hourly order. The Transformer concatenates the features and validity flags for four consecutive hours before each learned token projection. Its 12 history tokens and summary token pass through two encoder layers with learned positional encodings. Unavailable hours are zeroed before projection, and an attention mask excludes groups with no available hours. Both models receive the zone embedding, known target calendar, and a mask for the weekly anchor. Training batches gather past rows on demand and retain the final partial batch.
 
+## Planned validation controls
+
+For the local versus global LightGBM comparison, fix boosting rounds, learning rate, tree settings and seed to the selected global configuration. Fit one local model per training zone on its entire eligible history. The zone predictor is constant within each local fit. Compare aggregate local forecasts and the global forecasts using exactly the same 2025 keys, measured demand and metric definitions. Record every zone's training count and fit time, plus aggregate inference time. The comparison measures this fixed configuration's response to pooling and shares its validation selection with the global baseline.
+
+For the deployment cost comparison, separate total search cost, selected-trial training time and prediction cost. Compare prediction on the common cohort after loading the checkpoints, using the same CPU host and thread count. Report any setup and batching differences alongside the durations.
+
 The revised development run budgets two trials per neural family and two complete epochs per trial. The original interrupted GRU run showed the cost of full-cohort training on the two-core CPU. The revised cap was set before fitting on the source-quality-reviewed snapshot and applies to both neural families. Each epoch still includes the complete eligible training set.
 
 The observed ERA5 archive supports the descriptive analysis. The primary development feature set uses time-aligned load and known calendar inputs. The weather ablation requires a source that establishes that covariates reached users by issue time.

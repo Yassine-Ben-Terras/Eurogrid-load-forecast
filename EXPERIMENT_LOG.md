@@ -4,7 +4,7 @@
 | --- | --- | --- | --- |
 | EXP-01 | LightGBM | Revised-cohort validation completed | [Run metadata](experiments/lightgbm-20261226T161432Z/run.json), [validation metrics](results/metrics/lightgbm-20261226T161432Z/validation_summary.json) |
 | EXP-02 | PyTorch GRU | Revised-cohort validation completed | [Run metadata](experiments/gru-20261226T162136Z/run.json), [common-cohort comparison](results/comparisons/validation-91e87297dbd45391/models.csv), [interrupted original run](experiments/gru-20261226T154957Z/run.json) |
-| EXP-03 | PyTorch encoder-only Transformer | Hourly-token run interrupted before validation. Four-hour token configuration prepared. | [Interrupted run](experiments/transformer-20261226T205003Z/run.json), [CPU kernel profile](results/diagnostics/transformer_cpu_attention/benchmark.json) |
+| EXP-03 | PyTorch encoder-only Transformer | Revised full-cohort CPU training started | [Active run](experiments/transformer-20261226T210436Z/run.json), [interrupted run](experiments/transformer-20261226T205003Z/run.json), [CPU benchmark](results/diagnostics/transformer_cpu_attention/grouping_benchmark.json) |
 | EXP-04 | Weather ablation | Pending issuance provenance | No run |
 | EXP-05 | Local versus global | Pending core runs | No run |
 | EXP-06 | History-length sensitivity | Pending core runs and compute check | No run |
