@@ -5,13 +5,17 @@
   "experiment": "EXP-03",
   "feature_id": "76dae373d7e89d8b8ce1c33ab2f0a76dc12fda1df2c0fa445e9ec600d4e7210a",
   "model": "Transformer",
+  "model_sha256": "15ff7567bae2f3a4ead2788e5f96331fa62e13fc924ad438b02ed890419d164d",
   "platform": "Windows-11-10.0.26200-SP0",
+  "prediction_sha256": "d6d30742149cfabe4cc4e810ecf11795ba43af93ec7c2ba7574fb6387f248ac3",
   "prepared_id": "5465f2bf8936d853576cc8161be4d2ef3f53f64618e777fc8397210c1b37c04a",
   "run_id": "transformer-20261226T210436Z",
   "sample_counts": {
     "train": 2026232,
     "validation": 338066
   },
+  "selected_epoch": 2,
+  "selected_trial": "width24",
   "settings": {
     "training": {
       "batch_size": 384,
@@ -49,13 +53,14 @@
       }
     ]
   },
-  "status": "running",
+  "status": "complete",
   "torch": "2.9.1+cpu",
   "trainer_sha256": "b8d33fefced3211e3512892b317c833532ee50ddcfb42a3aabd0017222f6f975",
   "trials": [
     {
-      "best_epoch": 1,
-      "best_validation_macro_nmae_pct": 7.929602794344481,
+      "best_epoch": 2,
+      "best_validation_macro_nmae_pct": 7.448187396147696,
+      "checkpoint_sha256": "15ff7567bae2f3a4ead2788e5f96331fa62e13fc924ad438b02ed890419d164d",
       "epochs": [
         {
           "epoch": 1,
@@ -65,13 +70,59 @@
           "validation_macro_nmae_pct": 7.929602794344481,
           "validation_rows": 338066,
           "validation_seconds": 36.33673959999578
+        },
+        {
+          "epoch": 2,
+          "training_mae_scaled": 0.07870888322015454,
+          "training_rows": 2026232,
+          "training_seconds": 1111.2849121000036,
+          "validation_macro_nmae_pct": 7.448187396147696,
+          "validation_rows": 338066,
+          "validation_seconds": 37.08914689999074
         }
       ],
       "name": "width24",
-      "status": "running",
+      "status": "complete",
       "trainable_parameters": 12769
+    },
+    {
+      "best_epoch": 2,
+      "best_validation_macro_nmae_pct": 7.638490551513402,
+      "checkpoint_sha256": "512ed4662f4f7b7dc3a5683a23833aef9c1c973eec7d24fdff5340068df80f8d",
+      "epochs": [
+        {
+          "epoch": 1,
+          "training_mae_scaled": 0.11468878357070394,
+          "training_rows": 2026232,
+          "training_seconds": 1163.2049304000102,
+          "validation_macro_nmae_pct": 7.883347135626563,
+          "validation_rows": 338066,
+          "validation_seconds": 33.751294400019106
+        },
+        {
+          "epoch": 2,
+          "training_mae_scaled": 0.08402324057619667,
+          "training_rows": 2026232,
+          "training_seconds": 1184.0941439000308,
+          "validation_macro_nmae_pct": 7.638490551513402,
+          "validation_rows": 338066,
+          "validation_seconds": 33.066730899969116
+        }
+      ],
+      "name": "width32",
+      "status": "complete",
+      "trainable_parameters": 21217
     }
   ],
+  "validation_inference_seconds": 34.94428519997746,
+  "validation_metrics": {
+    "macro_nmae_pct": 7.448187393730179,
+    "macro_nrmse_pct": 9.998407686409257,
+    "observations": 338066,
+    "pooled_mae_mw": 498.7780829824583,
+    "pooled_rmse_mw": 1209.8417092579284,
+    "zones": 39
+  },
   "zone_category_order": [
     "AL",
     "AT",

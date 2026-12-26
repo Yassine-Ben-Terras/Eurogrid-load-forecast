@@ -1,0 +1,15 @@
+{
+  "common_observations": 338066,
+  "feature_id": "76dae373d7e89d8b8ce1c33ab2f0a76dc12fda1df2c0fa445e9ec600d4e7210a",
+  "models": [
+    "GRU",
+    "LightGBM",
+    "Transformer"
+  ],
+  "run_ids": [
+    "lightgbm-20261226T161432Z",
+    "gru-20261226T162136Z",
+    "transformer-20261226T210436Z"
+  ],
+  "split": "validation"
+}
