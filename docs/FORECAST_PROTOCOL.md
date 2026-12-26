@@ -16,6 +16,8 @@ The three global model families share calendar inputs, the same cutoff per zone,
 
 The GRU encodes the history in temporal order. The Transformer uses two encoder layers and positional encodings, with a summary token for scalar regression. A padding mask prevents unavailable positions from affecting that token. Both models receive the zone embedding, known target calendar, and a mask for the weekly anchor. Training batches gather past rows on demand and retain the final partial batch.
 
+The revised development run budgets two trials per neural family and two complete epochs per trial. The original interrupted GRU run showed the cost of full-cohort training on the two-core CPU. The revised cap was set before fitting on the source-quality-reviewed snapshot and applies to both neural families. Each epoch still includes the complete eligible training set.
+
 The observed ERA5 archive supports the descriptive analysis. The primary development feature set uses time-aligned load and known calendar inputs. The weather ablation requires a source that establishes that covariates reached users by issue time.
 
 ## Split, scaling and eligible samples
@@ -24,3 +26,10 @@ The observed ERA5 archive supports the descriptive analysis. The primary develop
 - Normalize load and target by each zone's positive training-period median. Write those medians to the versioned feature manifest and invert the transform for evaluation in MW.
 - Development artifacts are built from train and validation files. Validation features can use earlier training observations if the zone and geography match and the declared delay permits them. Prevent context from crossing the Italian regime boundary.
 - Tune and early stop on 2025 only. Select using mean zone nMAE across the common eligible validation cohort. Save all forecast keys, settings and denominators. Use the holdout after configuration freeze and the planned late-Italy snapshot refresh.
+
+## Method references
+
+- Ke et al. (2017) introduce LightGBM and its tree-training optimizations. This study uses the GBDT objective and declares its bin construction settings and full fitting cohort. [NeurIPS proceedings](https://papers.nips.cc/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html)
+- Cho et al. (2014) introduce the recurrent unit with reset and update gates. The forecasting model uses a unidirectional encoder and a scalar regression head. [EMNLP proceedings](https://aclanthology.org/D14-1179/)
+- Vaswani et al. (2017) introduce the Transformer. The forecasting model uses its encoder mechanism and positional information with a direct regression head. [NeurIPS proceedings](https://papers.nips.cc/paper_files/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html)
+- Hong and Fan (2016) review electricity load forecasting methods and evaluation. The present study evaluates point forecasts of one-hour-ahead load. [International Journal of Forecasting](https://doi.org/10.1016/j.ijforecast.2015.11.011)

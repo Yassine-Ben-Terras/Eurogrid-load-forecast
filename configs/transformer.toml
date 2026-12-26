@@ -1,4 +1,4 @@
-# Lightweight encoder-only models sized for the observed CPU budget.
+# Two full epochs per trial for the revised CPU development study.
 [training]
 batch_size = 384
 cpu_threads = 2
@@ -16,7 +16,7 @@ layers = 2
 feedforward_size = 48
 dropout = 0.1
 learning_rate = 0.00035
-max_epochs = 3
+max_epochs = 2
 
 [[trials]]
 name = "width32"
@@ -26,4 +26,4 @@ layers = 2
 feedforward_size = 64
 dropout = 0.1
 learning_rate = 0.00025
-max_epochs = 3
+max_epochs = 2

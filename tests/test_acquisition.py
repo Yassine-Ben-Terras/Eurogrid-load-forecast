@@ -131,6 +131,34 @@ class AcquisitionTests(unittest.TestCase):
         self.assertAlmostEqual(hourly["demand_mw"].iat[0], float(sum(four_quarters) / 4), places=8)
         self.assertEqual(hourly["load_covered_minutes"].iat[0], 60)
 
+    def test_live_bosnia_bounds_quarantine_contradictions_and_preserve_blackout(self):
+        from edf.prepare import hourly_load, quarantine_load_bounds
+
+        data = ROOT / self.config["acquisition"]["data_root"]
+        queries = [query for query in plan(self.config, "load") if query.zone == "BA"]
+        bounds = self.config["load_quality"]["bounds_mw"]["BA"]
+        for time, expected, quarantine in (
+            ("2021-12-07T16:00:00Z", 16590.52, True),
+            ("2022-07-31T01:00:00Z", 0.44, True),
+            ("2024-06-21T11:00:00Z", 237, False),
+        ):
+            with self.subTest(time=time):
+                timestamp = datetime.fromisoformat(time)
+                query = next(query for query in queries if query.start <= timestamp < query.stop)
+                item = snapshot(data, query, check_hash=True)
+                if item is None or item["status"] != "retrieved":
+                    self.skipTest("Collect the corresponding Bosnia chunk to enable data-quality replay")
+                body = (data / item["raw_file"]).read_bytes()
+                frame, _ = hourly_load(query, body)
+                frame["zone"] = "BA"
+                excluded = quarantine_load_bounds(frame, bounds)
+                if quarantine:
+                    self.assertAlmostEqual(excluded.at[timestamp, "reported_mw"], expected, places=8)
+                    self.assertEqual(frame.at[timestamp, "load_quality"], "outside_evidenced_zone_bounds")
+                else:
+                    self.assertNotIn(timestamp, excluded.index)
+                    self.assertEqual(frame.at[timestamp, "demand_mw"], expected)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -12,7 +12,7 @@
 
 **Phase 4 — LightGBM progress check completed.** Run `lightgbm-20261226T132353Z` trained two full-data trials and selected the 63-leaf configuration at iteration 308. Independent verification matched every saved 2025 prediction key and measured target and recomputed 7.070% macro nMAE, 9.645% macro nRMSE, 455.34 MW pooled MAE and 1,106.54 MW pooled RMSE. See the [January 5 progress check](reports/progress_2027-01-05.md).
 
-**Phase 5 — neural model development in progress.** The GRU passed full-cohort lazy-window and gradient checks. CPU run `gru-20261226T154957Z` is training on all 2,026,251 eligible targets and evaluating each completed epoch on 338,066 validation targets. The encoder-only Transformer passed forward, backward and padding-isolation tests on real development data.
+**Source quality gate reopened.** A fresh ENTSO-E query reproduced load readings that conflict with the Bosnia and Herzegovina regulator's historical range. The original GRU run `gru-20261226T154957Z` stopped before completing an epoch. The original LightGBM run remains a preliminary benchmark on the first snapshot. Hourly preparation, features, and model fitting are being repeated on the revised cohort. The encoder-only Transformer passed forward, backward and padding-isolation tests on real development data.
 
 | Environment item | Observed |
 | --- | --- |
@@ -34,6 +34,6 @@
 
 ### Next gate
 
-Train the PyTorch GRU and encoder-only Transformer on the same development cohort. The 2026 test partition remains reserved for the frozen final protocol and late Italian source refresh.
+Verify the revised cohort and refit the LightGBM baseline before restarting GRU and Transformer training. The 2026 test partition remains reserved for the frozen final protocol and late Italian source refresh.
 
 See [roadmap](docs/ROADMAP.md), [decisions](DECISIONS.md), [limitations](LIMITATIONS.md) and [experiment log](EXPERIMENT_LOG.md).

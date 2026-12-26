@@ -40,6 +40,10 @@ The retrieved ERA5 responses contained all expected timestamps and no null value
 
 ## Verified hourly preparation
 
+The first prepared snapshot below is preserved for the original development runs. A follow-up source-quality review found an ENTSO-E Bosnia and Herzegovina value of 16,590.52 MW for December 7, 2021 and 0.44 MW for July 31, 2022. The regulator reports a peak of 1,909 MW in 2021 and a minimum of 678 MW in 2022. Separate production API queries reproduced the original values. Their exact response bytes and attempt metadata are preserved in `data/interim/quality-probes`. [SERC 2024 indicators](https://www.derk.ba/DocumentsPDFs/BIH-SERC-Annual-Report-2024.pdf#page=93), [SERC 2022 report](https://www.derk.ba/DocumentsPDFs/BIH-SERC-Annual-Report-2022.pdf#page=8)
+
+The revised preparation applies a broad 100–4,000 MW plausibility screen to Bosnia and Herzegovina using training-period regulator evidence. The screen preserves the 237 MW ENTSO-E observation during the independently documented June 2024 regional blackout. The regulator reports 246 MW at its exceptional minimum. The first snapshot contains 19 positive training hours outside the declared screen. Confirmed exceedances are recorded separately with their source values and kept missing in model inputs and targets. Other unusual positive records remain flagged for investigation until corroborating evidence supports an exclusion. [SERC 2024 system-load history](https://www.derk.ba/DocumentsPDFs/BIH-SERC-Annual-Report-2024.pdf#page=40)
+
 The [hourly dataset manifest](data/processed/hourly-f9e01de11dcc3a34/manifest.json) records 120 zone-and-split Parquet files. Independent Parquet metadata checks reconciled every file and quality category to 2,757,817 candidate hours.
 
 | Split | Candidate hours | Valid targets | Missing load | Incomplete | Nonpositive |

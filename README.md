@@ -20,7 +20,6 @@ $python = '.\.venv\Scripts\python.exe'
 & $python -m pip install -r requirements-acquisition.txt
 & $python scripts/acquire.py plan load
 & $python scripts/acquire.py plan weather
-& $python -m unittest discover -s tests -v
 ~~~
 
 For the CPU experiment environment, install the scientific and PyTorch requirements into the same virtual environment.
@@ -29,6 +28,7 @@ For the CPU experiment environment, install the scientific and PyTorch requireme
 & $python -m pip install -r requirements.txt
 & $python -m pip install -r requirements-torch-cpu.txt
 & $python -m pip check
+& $python -m pytest -q
 ~~~
 
 On Windows x64 with Python 3.12, use `-r requirements-win-cpu.lock` to recreate the exact package versions observed in the initial environment.

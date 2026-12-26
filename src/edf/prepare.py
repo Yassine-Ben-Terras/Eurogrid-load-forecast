@@ -15,7 +15,7 @@ import pandas as pd
 from .acquire import ROOT, UNITS, at_midnight, atomic_write, inventory, plan, snapshot
 from .native import native_blocks
 
-PREPARATION_VERSION = 1
+PREPARATION_VERSION = 2
 FULL_HOUR = (1 << 60) - 1
 ITALY_BOUNDARY_UTC = pd.Timestamp("2020-12-31T23:00:00Z")
 ITALY_AFFECTED = {"IT-CNOR", "IT-CSUD", "IT-SUD"}
@@ -103,6 +103,19 @@ def hourly_weather(body):
     return weather, invalid
 
 
+def quarantine_load_bounds(frame, bounds):
+    rejected = pd.Series(False, index=frame.index)
+    if bounds is not None:
+        rejected = frame["demand_mw"].notna() & ~frame["demand_mw"].between(
+            bounds["minimum"], bounds["maximum"],
+        )
+    quarantine = frame.loc[rejected, ["zone", "demand_mw"]].rename(columns={"demand_mw": "reported_mw"})
+    quarantine["reason"] = "outside_evidenced_zone_bounds"
+    frame.loc[rejected, "load_quality"] = "outside_evidenced_zone_bounds"
+    frame.loc[rejected, "demand_mw"] = np.nan
+    return quarantine
+
+
 def read_source_inventory(config, data_root):
     audit = json.loads((data_root / "manifests" / "coverage.json").read_bytes())
     if audit.get("sha256_verified") is not True or audit.get("acquisition_gate_ready_for_review") is not True:
@@ -131,6 +144,13 @@ def prepare(config_path, data_root=None, output_root=None):
     output_root = output_root or data_root / "processed"
     sources, audit = read_source_inventory(config, data_root)
     zone_csv = (ROOT / config["acquisition"]["zone_file"]).read_bytes()
+    zones = inventory(config)
+    bounds = config.get("load_quality", {}).get("bounds_mw", {})
+    if not set(bounds).issubset({zone["zone"] for zone in zones}) or any(
+        not 0 < rule["minimum"] < rule["maximum"] < float("inf") or not rule.get("evidence")
+        for rule in bounds.values()
+    ):
+        raise ValueError("Invalid source-evidenced load bounds")
     version_spec = {
         "preparation_version": PREPARATION_VERSION,
         "source_manifests": audit["source_manifest_sha256"],
@@ -155,9 +175,10 @@ def prepare(config_path, data_root=None, output_root=None):
     output_root.mkdir(parents=True, exist_ok=True)
     totals = defaultdict(Counter)
     files = []
+    quarantine_files = []
     with TemporaryDirectory(prefix=".hourly-", dir=output_root) as temporary:
         staging = Path(temporary) / "dataset"
-        for zone_info in inventory(config):
+        for zone_info in zones:
             zone = zone_info["zone"]
             demand_pieces = []
             duplicates = 0
@@ -183,6 +204,7 @@ def prepare(config_path, data_root=None, output_root=None):
             joined["zone_regime"] = 0
             if zone in ITALY_AFFECTED:
                 joined.loc[joined.index >= ITALY_BOUNDARY_UTC, "zone_regime"] = 1
+            rejected = quarantine_load_bounds(joined, bounds.get(zone))
 
             for split, (lower, upper) in ranges.items():
                 frame = joined.loc[(joined.index >= lower) & (joined.index < upper)].copy()
@@ -193,6 +215,18 @@ def prepare(config_path, data_root=None, output_root=None):
                 quality = Counter(frame["load_quality"])
                 if int(frame["demand_mw"].notna().sum()) != quality["valid"]:
                     raise ValueError("Load quality flags do not reconcile with demand values")
+                dropped = rejected.loc[(rejected.index >= lower) & (rejected.index < upper)]
+                if len(dropped) != quality["outside_evidenced_zone_bounds"]:
+                    raise ValueError("Quarantine records do not match the load quality counts")
+                if not dropped.empty:
+                    relative = Path("quarantine") / split / f"{zone}.parquet"
+                    excluded = staging / relative
+                    excluded.parent.mkdir(parents=True, exist_ok=True)
+                    dropped.reset_index().to_parquet(excluded, index=False, compression="zstd")
+                    quarantine_files.append({
+                        "zone": zone, "split": split, "rows": len(dropped),
+                        "file": relative.as_posix(), "sha256": sha256(excluded.read_bytes()).hexdigest(),
+                    })
                 weather_missing = {name: int(frame[name].isna().sum()) for name in weather}
                 weather_invalid = {
                     name: sum(lower <= time < upper and time in frame.index for time in invalid_weather[name])
@@ -212,7 +246,8 @@ def prepare(config_path, data_root=None, output_root=None):
             **version_spec, "dataset_id": version, "created_utc": datetime.now(UTC).isoformat(),
             "load_interpretation": "interval-start UTC, complete 60-minute duration-weighted average in MW",
             "era5_role": "retrospective descriptive archive; separate point-in-time eligibility required",
-            "totals_by_split": totals, "files": files,
+            "totals_by_split": totals, "files": files, "load_bounds_mw": bounds,
+            "quarantine_files": quarantine_files,
         }
         expected = audit["totals_by_source"]["load"]["planned_zone_hours"]
         if sum(row["rows"] for row in totals.values()) != expected:
@@ -229,7 +264,7 @@ def validate_prepared(path, version):
     manifest = json.loads((path / "manifest.json").read_bytes())
     if manifest["dataset_id"] != version:
         raise ValueError("Prepared version does not match the requested sources")
-    for row in manifest["files"]:
+    for row in [*manifest["files"], *manifest.get("quarantine_files", [])]:
         parquet = path / row["file"]
         if sha256(parquet.read_bytes()).hexdigest() != row["sha256"]:
             raise ValueError(f"Prepared Parquet checksum mismatch: {parquet}")

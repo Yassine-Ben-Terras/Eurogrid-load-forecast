@@ -19,7 +19,8 @@ class FeatureContractTests(unittest.TestCase):
     def setUpClass(cls):
         cls.policy = tomllib.loads((ROOT / "configs" / "features.toml").read_text(encoding="utf-8"))
         verify_feature_config(cls.policy)
-        manifests = sorted((ROOT / "data" / "processed").glob("hourly-*/manifest.json"))
+        manifests = sorted((ROOT / "data" / "processed").glob("hourly-*/manifest.json"),
+                           key=lambda path: path.stat().st_mtime_ns)
         if not manifests:
             raise unittest.SkipTest("Run hourly preparation with verified source data")
         cls.path = manifests[-1].parent

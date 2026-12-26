@@ -17,7 +17,8 @@ from edf.transformer import TransformerForecast
 class NeuralDevelopmentTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        features = sorted((ROOT / "data" / "processed").glob("features-*/manifest.json"))
+        features = sorted((ROOT / "data" / "processed").glob("features-*/manifest.json"),
+                          key=lambda path: path.stat().st_mtime_ns)
         if not features:
             raise unittest.SkipTest("Build the development features from real historical data")
         cls.cohort = SequenceCohort(features[-1].parent)
