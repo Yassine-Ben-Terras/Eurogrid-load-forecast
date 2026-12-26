@@ -5,8 +5,8 @@
 | EXP-01 | LightGBM | Revised-cohort validation completed | [Run metadata](experiments/lightgbm-20261226T161432Z/run.json), [validation metrics](results/metrics/lightgbm-20261226T161432Z/validation_summary.json) |
 | EXP-02 | PyTorch GRU | Revised-cohort validation completed | [Run metadata](experiments/gru-20261226T162136Z/run.json), [common-cohort comparison](results/comparisons/validation-91e87297dbd45391/models.csv), [interrupted original run](experiments/gru-20261226T154957Z/run.json) |
 | EXP-03 | PyTorch encoder-only Transformer | Full-cohort validation completed | [Run record](experiments/transformer-20261226T210436Z/run.json), [three-model comparison](results/comparisons/validation-0c2d69f4267463e8/models.csv), [interrupted run](experiments/transformer-20261226T205003Z/run.json), [CPU benchmark](results/diagnostics/transformer_cpu_attention/grouping_benchmark.json) |
-| EXP-04 | Weather ablation | Pending issuance provenance | No run |
-| EXP-05 | Local versus global | Pending core runs | No run |
+| EXP-04 | Weather ablation | Omitted under strict issuance rules | [Archive provenance review](docs/DATA_SOURCES.md) |
+| EXP-05 | Local versus global | Full-cohort local fits started | [Comparison command](scripts/compare_local_lightgbm.py) |
 | EXP-06 | History-length sensitivity | Pending core runs and compute check | No run |
 | EXP-07 | Computational efficiency | Pending model runs | No model timings |
 | EXP-08 | Secondary targets and prospective evaluation | Deferred until core deliverables | No run |
