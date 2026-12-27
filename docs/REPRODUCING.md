@@ -95,3 +95,11 @@ if ($LASTEXITCODE -ne 0) { throw 'Frozen holdout evaluation failed' }
 ```
 
 The refresh writes a separate source vintage. Evaluation verifies the pinned model artifacts, the refreshed requests and the identical development partitions. It writes summary metrics, per-zone results, checksums and hourly predictions under the Git-ignored `results/predictions/final-holdout/` directory. A completed evaluation cannot be overwritten by the command.
+
+Export the shareable aggregate results after the frozen evaluation:
+
+```powershell
+& $python scripts/analyze_holdout.py 'results/holdout' --freeze $freeze
+```
+
+The analysis checks prediction checksums and exact target, issue and actual alignment across the three primary models and the local control. It exports model summaries, per-zone errors and operating-condition diagnostics using thresholds from training only. To rehearse the analysis before the holdout is available, use `--validation-rehearsal` and an ignored output directory such as `data/interim/validation-rehearsal`.
